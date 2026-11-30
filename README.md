@@ -10,7 +10,16 @@ __[NOTA] En vez de usar TypoORM se utilizara Prisma.__
 
 ## E-commers-app API
 
-1. Levantar la base de datos (PostgreSql)
+1. Clonar el repositorio de github [ https://github.com/benjabenjabenja/e-commers-app ]
+
+2. Instalar dependecias
+```
+npm install
+```
+
+3. Clonar el archivo __.env.template__ renombralo a __.env__ y darle el valor correspondiente.
+
+4. Levantar la base de datos (PostgreSql)
 ```
 docker-compose up -d
 ```
