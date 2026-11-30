@@ -3,6 +3,7 @@ import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 // Prisma
 import { PrismaService } from '../prisma/prisma.service.js';
+import { handleErrors } from '../utils/functions.js';
 
 @Injectable()
 export class ProductsService {
@@ -17,16 +18,21 @@ export class ProductsService {
 		try {
 
 			const sizesMapped = createProductDto.sizes.map( s => s.toUpperCase() );
+			
+			if(!createProductDto.slug){
+				createProductDto.slug = createProductDto.title.toLocaleLowerCase().split(' ').join('_').replaceAll("'", "");
+			}
+
 			const data = { ...createProductDto, sizes: sizesMapped };
 
 			const res = await this._prismaService.product.create({
 				data
 			});
-			console.log({ res })
+			console.log({ res });
 			return res;
 		} catch (error) {
-			this._logger.error({ error })
-			throw new InternalServerErrorException('Error creating a new product - check logs');
+			this._logger.error(error);
+			throw handleErrors(error);
 		}
 	}
 

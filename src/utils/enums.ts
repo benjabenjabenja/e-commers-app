@@ -22,3 +22,7 @@ export enum VALID_TYPES_SHIRTS {
     XXL = 'XXL',
     XXXL = 'XXXL'
 }
+
+export enum ERROR_CODES_EXCEPTIONS {
+    BAD_REQUEST  = 23505
+}
