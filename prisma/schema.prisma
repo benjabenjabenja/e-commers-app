@@ -13,12 +13,14 @@ datasource db {
 }
 
 model Product {
-  id     String   @id @default(uuid()) @db.Uuid
-  title  String   @unique
-  stock  Int      @default(0)
-  sizes  String[] @default([])
-  gender String
-  price  Int
-  slug   String   @unique
-  type   String
+  id          String    @id @default(uuid()) @db.Uuid
+  title       String    @unique
+  stock       Int?      @default(0)
+  sizes       String[] 
+  gender      String
+  price       Int?
+  slug        String?   @unique
+  type        String
+  description String?
+  tags        String[]
 }

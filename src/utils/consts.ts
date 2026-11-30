@@ -1,2 +1,30 @@
+import { GENDERS, VALID_TYPES, VALID_TYPES_SHIRTS } from "./enums.js";
+
 export const DEFAULT_PORT: number = 3001;
 export const DEAFULT_PREFIX_API: string = 'api';
+
+
+// minimo valor aceptado
+export const MIN_NUMBER: number = 1;
+export const VALID_GENDERS_ACCEPTED: string[] = [
+    GENDERS.MEN,
+    GENDERS.KID,
+    GENDERS.UNISEX,
+    GENDERS.WOMEN
+];
+export const VALID_TYPES_ACCEPTED: string[] = [
+    VALID_TYPES.HATS,
+    VALID_TYPES.HOODIES,
+    VALID_TYPES.PANTS,
+    VALID_TYPES.SHIRTS,
+    VALID_TYPES.SHOES
+];
+export const VALID_TYPES_ACCEPTES_SHIRTS: string[] = [
+    VALID_TYPES_SHIRTS.L,
+    VALID_TYPES_SHIRTS.M,
+    VALID_TYPES_SHIRTS.S,
+    VALID_TYPES_SHIRTS.XL,
+    VALID_TYPES_SHIRTS.XS,
+    VALID_TYPES_SHIRTS.XXL,
+    VALID_TYPES_SHIRTS.XXXL
+]
