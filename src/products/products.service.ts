@@ -20,16 +20,7 @@ export class ProductsService {
 	async create(createProductDto: CreateProductDto): Promise<Product> {
 		try {
 
-			const sizesMapped = createProductDto.sizes.map( s => s.toUpperCase() );
-			
-			if(!createProductDto.slug){
-				createProductDto.slug = createProductDto.title.toLocaleLowerCase()
-																.split(' ')
-																.join('_')
-																.replaceAll("'", "");
-			}
-
-			const data = { ...createProductDto, sizes: sizesMapped };
+			const data = this._mapProductToDatabase(createProductDto);
 
 			const res = await this._prismaService.product.create({
 				data
@@ -38,6 +29,7 @@ export class ProductsService {
 			this._logger.log(res);
 
 			return res;
+			
 		} catch (error) {
 			this._logger.error(error);
 			throw handleErrors(error, this._logger.error);
@@ -107,6 +99,23 @@ export class ProductsService {
 
 		} catch (error) {
 			throw handleErrors(error, this._logger.error);
+		}
+	}
+
+	private _mapProductToDatabase = (product: CreateProductDto): CreateProductDto => {
+
+		const sizesMapped = product.sizes.map( s => s.toUpperCase() );
+			
+		if(!product.slug){
+			product.slug = product.title.toLocaleLowerCase()
+										.split(' ')
+										.join('_')
+										.replaceAll("'", "");
+		}
+
+		return { 
+			...product, 
+			sizes: sizesMapped 
 		}
 	}
 }

@@ -1,4 +1,4 @@
-import { IsOptional, IsPositive } from "class-validator";
+import { IsNumber, IsOptional, IsPositive } from "class-validator";
 
 
 export class PaginationDto {
@@ -8,7 +8,7 @@ export class PaginationDto {
     take?: number;
 
     @IsOptional()
-    @IsPositive()
+    @IsNumber()
     skip?: number;
     
 }
