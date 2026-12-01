@@ -6,7 +6,8 @@ import {
 	Patch, 
 	Param, 
 	Delete, 
-	InternalServerErrorException 
+	InternalServerErrorException, 
+	ParseUUIDPipe
 } from '@nestjs/common';
 
 // DTOs
@@ -26,22 +27,23 @@ export class ProductsController {
 	}
 
 	@Get()
-	findAll() {
-		return this.productsService.findAll();
+	async findAll() {
+		return await this.productsService.findAll();
 	}
 
 	@Get(':id')
-	findOne(@Param('id') id: string) {
-		return this.productsService.findOne(+id);
+	async findOne(@Param('id', ParseUUIDPipe) id: string) {
+		return await this.productsService.findOne(id);
 	}
 
 	@Patch(':id')
-	update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
-		return this.productsService.update(+id, updateProductDto);
+	update(@Param('id', ParseUUIDPipe) id: string, @Body() updateProductDto: UpdateProductDto) {
+		return this.productsService.update(id, updateProductDto);
 	}
 
 	@Delete(':id')
-	remove(@Param('id') id: string) {
-		return this.productsService.remove(+id);
+	async remove(@Param('id', ParseUUIDPipe) id: string) {
+		const res = await this.productsService.remove(id);
+		console.log({deleted: res});
 	}
 }

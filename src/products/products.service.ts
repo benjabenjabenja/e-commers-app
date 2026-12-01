@@ -4,6 +4,7 @@ import { UpdateProductDto } from './dto/update-product.dto.js';
 // Prisma
 import { PrismaService } from '../prisma/prisma.service.js';
 import { handleErrors } from '../utils/functions.js';
+import { Product } from '../generated/prisma/client.js';
 
 @Injectable()
 export class ProductsService {
@@ -14,13 +15,16 @@ export class ProductsService {
 		private readonly _prismaService: PrismaService
 	){}
 
-	async create(createProductDto: CreateProductDto) {
+	async create(createProductDto: CreateProductDto): Promise<Product> {
 		try {
 
 			const sizesMapped = createProductDto.sizes.map( s => s.toUpperCase() );
 			
 			if(!createProductDto.slug){
-				createProductDto.slug = createProductDto.title.toLocaleLowerCase().split(' ').join('_').replaceAll("'", "");
+				createProductDto.slug = createProductDto.title.toLocaleLowerCase()
+																.split(' ')
+																.join('_')
+																.replaceAll("'", "");
 			}
 
 			const data = { ...createProductDto, sizes: sizesMapped };
@@ -28,27 +32,76 @@ export class ProductsService {
 			const res = await this._prismaService.product.create({
 				data
 			});
-			console.log({ res });
+
+			this._logger.log(res);
+
 			return res;
 		} catch (error) {
 			this._logger.error(error);
-			throw handleErrors(error);
+			throw handleErrors(error, this._logger.error);
 		}
 	}
 
-	async findAll() {
-		return `This action returns all products`;
+	async findAll(): Promise<Product[]> {
+
+		try {
+
+			const res = await this._prismaService.product.findMany();
+			this._logger.log(res);
+			return res;
+
+		} catch (error) {
+			throw handleErrors(error, this._logger.error);
+		}
+
 	}
 
-	async findOne(id: number) {
-		return `This action returns a #${id} product`;
+	async findOne(id: string): Promise<Product> {
+		try {
+
+			const res = await this._prismaService.product.findUnique({ 
+				where: { id }
+			});
+
+			this._logger.log(res);
+
+			if(!res) {
+				throw handleErrors({detail: { message: `Product id: ${id} not found`}}, this._logger.log);
+			}
+
+			return res;
+			
+		} catch (error) {
+			throw handleErrors(error, this._logger.error);
+		}
 	}
 
-	async update(id: number, updateProductDto: UpdateProductDto) {
-		return `This action updates a #${id} product`;
+	async update(id: string, updateProductDto: UpdateProductDto): Promise<Product> {
+
+		try {
+
+			const res  = await this._prismaService.product.update({ 
+				data: updateProductDto,
+				where: { id }
+			});
+
+			this._logger.log(res);
+
+			return res;
+			
+		} catch (error) {
+			throw handleErrors(error, this._logger.error);
+		}
 	}
 
-	async remove(id: number) {
-		return `This action removes a #${id} product`;
+	async remove(id: string): Promise<boolean> {
+		try {
+			const res = await this._prismaService.product.delete({ where: { id }});
+
+			return !!res;
+
+		} catch (error) {
+			throw handleErrors(error, this._logger.error);
+		}
 	}
 }
