@@ -21,28 +21,36 @@ import { PaginationDto } from '../common/dtos/pagination.dto.js';
 
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(private readonly _productsService: ProductsService) {}
 
 	@Post()
 	async create(
 		@Body() createProductDto: CreateProductDto
 	) {
-		return await this.productsService.create(createProductDto);
+		return await this._productsService.create(createProductDto);
 	}
 
 	@Get()
 	async findAll(
 		@Query() pagination: PaginationDto
 	) {
-		const {skip, take} = pagination;
-		return await this.productsService.findAll(skip, take);
+		const { skip, take } = pagination;
+		return await this._productsService.findAll(skip, take);
+	}
+
+	@Get('/search/:term')
+	async findByTerm(
+		@Param('term') term: string,
+		@Query() pagination: PaginationDto
+	) {
+		return await this._productsService.findByTerm(term, pagination);
 	}
 
 	@Get(':id')
 	async findOne(
 		@Param('id', ParseUUIDPipe) id: string
 	) {
-		return await this.productsService.findOne(id);
+		return await this._productsService.findOne(id);
 	}
 
 	@Patch(':id')
@@ -50,14 +58,14 @@ export class ProductsController {
 		@Param('id', ParseUUIDPipe) id: string, 
 		@Body() updateProductDto: UpdateProductDto
 	) {
-		return this.productsService.update(id, updateProductDto);
+		return this._productsService.update(id, updateProductDto);
 	}
 
 	@Delete(':id')
 	async remove(
 		@Param('id', ParseUUIDPipe) id: string
 	) {
-		const res = await this.productsService.remove(id);
+		const res = await this._productsService.remove(id);
 		console.log({deleted: res});
 	}
 }

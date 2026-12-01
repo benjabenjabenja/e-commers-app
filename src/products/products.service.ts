@@ -11,6 +11,7 @@ import {
 	DEFAULT_MESSAGES, 
 	DEFAULT_TAKE 
 } from '../utils/consts.js';
+import { PaginationDto } from '../common/dtos/pagination.dto.js';
 
 @Injectable()
 export class ProductsService {
@@ -59,6 +60,38 @@ export class ProductsService {
 
 	}
 
+	async findByTerm(term: string, { skip, take }: PaginationDto): Promise<Product[]> {
+
+		try {
+
+			const OR = [
+				{title: term},
+				{slug: term},
+			]
+
+			const res = await this._prismaService.product.findMany({
+				where: {
+					OR,
+				},
+				skip: skip ?? 0,
+				take: take ?? DEFAULT_TAKE
+			});
+
+			if(!res){
+				handleErrors({
+					detail: {
+						message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT_TERM(term)
+					}
+				}, this._logger.error)
+			}
+
+			return res;
+			
+		} catch (error) {
+			throw handleErrors(error, this._logger.error)
+		}
+	}
+
 	async findOne(id: string): Promise<Product> {
 		try {
 
@@ -71,7 +104,7 @@ export class ProductsService {
 			if(!res) {// si no hay respuesta válida devolvemos error
 				throw handleErrors({
 					detail: { 
-							message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT(id)
+							message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT_ID(id)
 						}
 					}, 
 					this._logger.error
