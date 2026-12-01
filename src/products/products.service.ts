@@ -66,7 +66,13 @@ export class ProductsService {
 			this._logger.log(res);
 
 			if(!res) {
-				throw handleErrors({detail: { message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT }}, this._logger.log);
+				throw handleErrors({
+					detail: { 
+							message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT 
+						}
+					}, 
+					this._logger.log
+				);
 			}
 
 			return res;

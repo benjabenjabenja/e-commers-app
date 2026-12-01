@@ -1,13 +1,17 @@
-import { GENDERS, VALID_TYPES, VALID_TYPES_SHIRTS } from "./enums.js";
+import { 
+    GENDERS, 
+    VALID_TYPES, 
+    VALID_TYPES_SHIRTS 
+} from "./enums.js";
 
 export const DEFAULT_PORT: number = 3001;
 export const DEAFULT_PREFIX_API: string = 'api';
 
 export const DEFAULT_TAKE: number = 10;
 
-
 // minimo valor aceptado
 export const MIN_NUMBER: number = 1;
+
 export const VALID_GENDERS_ACCEPTED: string[] = [
     GENDERS.MEN,
     GENDERS.KID,
@@ -31,9 +35,9 @@ export const VALID_TYPES_ACCEPTES_SHIRTS: string[] = [
     VALID_TYPES_SHIRTS.XXXL
 ];
 
-
-
 // Default messages
 export const DEFAULT_MESSAGES = {
-    NOT_FOUND_PRODUCT: (id: string) => `Product id: ${id} not found`
+    NOT_FOUND_PRODUCT: (id: string) => `Product id: ${id} not found`,
+    ERROR_CREATING_PRODUCT: 'Error creating a new product - check logs',
+    BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`
 }
