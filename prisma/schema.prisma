@@ -18,7 +18,7 @@ model Product {
   stock       Int?      @default(0)
   sizes       String[] 
   gender      String
-  price       Int?
+  price       Decimal?  @db.Decimal(10, 2)
   slug        String?   @unique
   type        String
   description String?

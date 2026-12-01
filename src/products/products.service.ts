@@ -96,8 +96,8 @@ export class ProductsService {
 
 	async remove(id: string): Promise<boolean> {
 		try {
+			
 			const res = await this._prismaService.product.delete({ where: { id }});
-
 			return !!res;
 
 		} catch (error) {
