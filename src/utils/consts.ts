@@ -38,6 +38,7 @@ export const VALID_TYPES_ACCEPTES_SHIRTS: string[] = [
 // Default messages
 export const DEFAULT_MESSAGES = {
     NOT_FOUND_PRODUCT: (id: string) => `Product id: ${id} not found`,
+    NOT_VALID_ID: (id: string) => `Id given do not exist in data base - ID: ${id}`,
     ERROR_CREATING_PRODUCT: 'Error creating a new product - check logs',
     BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`
 }

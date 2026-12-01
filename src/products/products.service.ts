@@ -1,6 +1,7 @@
 import { Injectable,  Logger } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
+import { isUUID } from 'class-validator';
 // Prisma
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Product } from '../generated/prisma/client.js';
@@ -47,7 +48,9 @@ export class ProductsService {
 				skip, 
 				take
 			});
+
 			this._logger.log(res);
+
 			return res;
 
 		} catch (error) {
@@ -59,21 +62,23 @@ export class ProductsService {
 	async findOne(id: string): Promise<Product> {
 		try {
 
+			await this._validUUID(id);
+
 			const res = await this._prismaService.product.findUnique({ 
 				where: { id }
 			});
 
-			this._logger.log(res);
-
-			if(!res) {
+			if(!res) {// si no hay respuesta válida devolvemos error
 				throw handleErrors({
 					detail: { 
-							message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT 
+							message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT(id)
 						}
 					}, 
-					this._logger.log
+					this._logger.error
 				);
 			}
+			
+			this._logger.log(res);
 
 			return res;
 			
@@ -83,8 +88,10 @@ export class ProductsService {
 	}
 
 	async update(id: string, updateProductDto: UpdateProductDto): Promise<Product> {
-
+		
 		try {
+
+			await this._validUUID(id);
 
 			const res  = await this._prismaService.product.update({ 
 				data: updateProductDto,
@@ -102,6 +109,8 @@ export class ProductsService {
 
 	async remove(id: string): Promise<boolean> {
 		try {
+
+			await this._validUUID(id)
 
 			const res = await this._prismaService.product.delete({ 
 				where: { 
@@ -132,6 +141,18 @@ export class ProductsService {
 		return { 
 			...product, 
 			sizes: sizesMapped 
+		}
+	}
+
+	private _validUUID = async (id: string): Promise<void> => {
+		if(!isUUID(id)) {// valdiacion de uuid valido
+			throw handleErrors({
+				detail: { 
+						message: DEFAULT_MESSAGES.NOT_VALID_ID(id)
+					}
+				}, 
+				this._logger.error
+			);
 		}
 	}
 }
