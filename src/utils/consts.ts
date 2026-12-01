@@ -29,4 +29,11 @@ export const VALID_TYPES_ACCEPTES_SHIRTS: string[] = [
     VALID_TYPES_SHIRTS.XS,
     VALID_TYPES_SHIRTS.XXL,
     VALID_TYPES_SHIRTS.XXXL
-]
+];
+
+
+
+// Default messages
+export const DEFAULT_MESSAGES = {
+    NOT_FOUND_PRODUCT: (id: string) => `Product id: ${id} not found`
+}

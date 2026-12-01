@@ -6,7 +6,10 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { Product } from '../generated/prisma/client.js';
 // Utils
 import { handleErrors } from '../utils/functions.js';
-import { DEFAULT_TAKE } from '../utils/consts.js';
+import { 
+	DEFAULT_MESSAGES, 
+	DEFAULT_TAKE 
+} from '../utils/consts.js';
 
 @Injectable()
 export class ProductsService {
@@ -29,7 +32,7 @@ export class ProductsService {
 			this._logger.log(res);
 
 			return res;
-			
+
 		} catch (error) {
 			this._logger.error(error);
 			throw handleErrors(error, this._logger.error);
@@ -63,7 +66,7 @@ export class ProductsService {
 			this._logger.log(res);
 
 			if(!res) {
-				throw handleErrors({detail: { message: `Product id: ${id} not found`}}, this._logger.log);
+				throw handleErrors({detail: { message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT }}, this._logger.log);
 			}
 
 			return res;
