@@ -1,10 +1,12 @@
-import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
+import { Injectable,  Logger } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 // Prisma
 import { PrismaService } from '../prisma/prisma.service.js';
-import { handleErrors } from '../utils/functions.js';
 import { Product } from '../generated/prisma/client.js';
+// Utils
+import { handleErrors } from '../utils/functions.js';
+import { DEFAULT_TAKE } from '../utils/consts.js';
 
 @Injectable()
 export class ProductsService {
@@ -42,11 +44,14 @@ export class ProductsService {
 		}
 	}
 
-	async findAll(): Promise<Product[]> {
+	async findAll(skip: number = 0, take: number = DEFAULT_TAKE): Promise<Product[]> {
 
 		try {
 
-			const res = await this._prismaService.product.findMany();
+			const res = await this._prismaService.product.findMany({
+				skip, 
+				take
+			});
 			this._logger.log(res);
 			return res;
 
@@ -96,7 +101,7 @@ export class ProductsService {
 
 	async remove(id: string): Promise<boolean> {
 		try {
-			
+
 			const res = await this._prismaService.product.delete({ where: { id }});
 			return !!res;
 

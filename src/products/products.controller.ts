@@ -7,7 +7,8 @@ import {
 	Param, 
 	Delete, 
 	InternalServerErrorException, 
-	ParseUUIDPipe
+	ParseUUIDPipe,
+	Query
 } from '@nestjs/common';
 
 // DTOs
@@ -16,6 +17,7 @@ import { UpdateProductDto } from './dto/update-product.dto.js';
 
 // Service
 import { ProductsService } from './products.service.js';
+import { PaginationDto } from '../common/dtos/pagination.dto.js';
 
 @Controller('products')
 export class ProductsController {
@@ -27,8 +29,11 @@ export class ProductsController {
 	}
 
 	@Get()
-	async findAll() {
-		return await this.productsService.findAll();
+	async findAll(
+		@Query() pagination: PaginationDto
+	) {
+		const {skip, take} = pagination;
+		return await this.productsService.findAll(skip, take);
 	}
 
 	@Get(':id')

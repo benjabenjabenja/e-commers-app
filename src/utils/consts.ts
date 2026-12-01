@@ -3,6 +3,8 @@ import { GENDERS, VALID_TYPES, VALID_TYPES_SHIRTS } from "./enums.js";
 export const DEFAULT_PORT: number = 3001;
 export const DEAFULT_PREFIX_API: string = 'api';
 
+export const DEFAULT_TAKE: number = 10;
+
 
 // minimo valor aceptado
 export const MIN_NUMBER: number = 1;
