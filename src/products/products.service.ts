@@ -25,7 +25,11 @@ export class ProductsService {
 	async create(createProductDto: CreateProductDto): Promise<Product> {
 		try {
 
-			const data = this._mapProductToDatabase(createProductDto);
+			const product = {
+				...createProductDto
+			} as Product
+
+			const data = this._mapProductToDatabase(product) as CreateProductDto
 
 			const res = await this._prismaService.product.create({
 				data
@@ -126,8 +130,14 @@ export class ProductsService {
 
 			await this._validUUID(id);
 
+			let product = {
+				...updateProductDto
+			}
+
+			const data = this._mapProductToDatabase(product as Product)
+
 			const res  = await this._prismaService.product.update({ 
-				data: updateProductDto,
+				data,
 				where: { id }
 			});
 
@@ -160,21 +170,34 @@ export class ProductsService {
 		}
 	}
 
-	private _mapProductToDatabase = (product: CreateProductDto): CreateProductDto => {
+	private _mapProductToDatabase = (product: Product): CreateProductDto | UpdateProductDto => {
 
 		const sizesMapped = product.sizes.map( s => s.toUpperCase() );
 			
 		if(!product.slug){
-			product.slug = product.title.toLocaleLowerCase()
-										.split(' ')
-										.join('_')
-										.replaceAll("'", "");
+			product.slug = this._mapSlug(product as CreateProductDto);
 		}
 
 		return { 
 			...product, 
 			sizes: sizesMapped 
+		} as CreateProductDto | UpdateProductDto
+	}
+
+	private _mapSlug = (product: CreateProductDto | UpdateProductDto): string => {
+
+		let p: any = {
+			...product
+		};
+
+		if(!p.slug && !!p.title){
+			p.slug = p?.title.toLocaleLowerCase()
+								.split(' ')
+								.join('_')
+								.replaceAll("'", "");
 		}
+
+		return p.slug
 	}
 
 	private _validUUID = async (id: string): Promise<void> => {
