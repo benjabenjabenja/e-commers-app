@@ -20,7 +20,6 @@ export class SeedService {
 		try {
 
 			const res = await this._createDatabase(initialData.products);
-			this._logger.log({ res });
 			return !!res;
 			
 		} catch (error) {
