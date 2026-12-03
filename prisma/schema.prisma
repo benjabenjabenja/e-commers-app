@@ -30,5 +30,5 @@ model ProductImage {
   id        String  @id @default(uuid()) @db.Uuid
   url       String 
   prodcutId String  @db.Uuid
-  product   Product @relation(fields: [prodcutId], references: [id])
+  product   Product @relation(fields: [prodcutId], references: [id], onDelete: Cascade)
 }
