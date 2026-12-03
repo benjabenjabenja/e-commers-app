@@ -144,7 +144,7 @@ export class ProductsService {
 
 			const data = this._mapProductToDatabase(product);
 
-			const res  = await this._prismaService.product.update({ 
+			/* const res  = await this._prismaService.product.update({ 
 				data: {
 					...data,
 					images: images?.length > 0 ? {
@@ -153,7 +153,11 @@ export class ProductsService {
 					} : {}
 				},
 				where: { id }
-			});
+			}); */
+
+			const res = await this._prismaService.$transaction(async tx => (
+				await this._transacctionCb({ ...data, images}, id, tx)
+			) )
 
 			this._logger.log(res);
 
@@ -182,6 +186,22 @@ export class ProductsService {
 		} catch (error) {
 			throw handleErrors(error, this._logger.error);
 		}
+	}
+
+	private _transacctionCb = async ({images = [], ...payload }: UpdateProductDto, id: string, tx: any ) => {
+
+		const product = await tx.product.update({ 
+			data: {
+				...payload,
+				images: images?.length > 0 ? {
+					deleteMany: {},
+					create: images.map((url) => ({ url }))
+				} : {}
+			},
+			where: { id }
+		});
+
+		return product;
 	}
 
 	private _mapProductToDatabase = (product: CreateProductDto | UpdateProductDto): CreateProductDto | UpdateProductDto => {
