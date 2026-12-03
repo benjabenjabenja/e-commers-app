@@ -1,3 +1,4 @@
+import { ProductImage } from "./index.js";
 
 export class Product {
     id:           string;
@@ -8,5 +9,6 @@ export class Product {
     price:        number;
     slug:         string;
     type:         string;
-    description?: string
+    description?: string;
+    images?:      ProductImage[];
 }

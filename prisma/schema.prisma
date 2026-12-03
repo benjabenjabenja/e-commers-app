@@ -13,14 +13,22 @@ datasource db {
 }
 
 model Product {
-  id          String    @id @default(uuid()) @db.Uuid
-  title       String    @unique
-  stock       Int?      @default(0)
+  id          String          @id @default(uuid()) @db.Uuid
+  title       String          @unique
+  stock       Int?            @default(0)
   sizes       String[] 
   gender      String
-  price       Decimal?  @db.Decimal(10, 2)
-  slug        String?   @unique
+  price       Decimal?        @db.Decimal(10, 2)
+  slug        String?         @unique
   type        String
   description String?
   tags        String[]
+  images      ProductImage[] 
+}
+
+model ProductImage {
+  id        String  @id @default(uuid()) @db.Uuid
+  url       String 
+  prodcutId String  @db.Uuid
+  product   Product @relation(fields: [prodcutId], references: [id], onDelete: Cascade)
 }

@@ -5,11 +5,15 @@ import { isUUID } from 'class-validator';
 // Prisma
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Product } from '../generated/prisma/client.js';
+
+// Entities
+//import { Product } from './entities/index.js'
 // Utils
 import { handleErrors } from '../utils/functions.js';
 import { 
 	DEFAULT_MESSAGES, 
-	DEFAULT_TAKE 
+	DEFAULT_TAKE,
+	DEFAULT_OMIT_QUERY
 } from '../utils/consts.js';
 import { PaginationDto } from '../common/dtos/pagination.dto.js';
 
@@ -25,15 +29,18 @@ export class ProductsService {
 	async create(createProductDto: CreateProductDto): Promise<Product> {
 		try {
 
-			const product = {
-				...createProductDto
-			} as Product
+			const { images = [], ...product } = createProductDto;
 
 			const data = this._mapProductToDatabase(product) as CreateProductDto
 
 			const res = await this._prismaService.product.create({
-				data
-			});
+				data: {
+					...data,
+					images: {
+						create: images.map( url => ({ url }))
+					}
+				}
+			})
 
 			this._logger.log(res);
 
@@ -51,7 +58,8 @@ export class ProductsService {
 
 			const res = await this._prismaService.product.findMany({
 				skip, 
-				take
+				take,
+				include: DEFAULT_OMIT_QUERY
 			});
 
 			this._logger.log(res);
@@ -78,7 +86,8 @@ export class ProductsService {
 					OR,
 				},
 				skip: skip ?? 0,
-				take: take ?? DEFAULT_TAKE
+				take: take ?? DEFAULT_TAKE,
+				include: DEFAULT_OMIT_QUERY
 			});
 
 			if(!res){
@@ -102,7 +111,8 @@ export class ProductsService {
 			await this._validUUID(id);
 
 			const res = await this._prismaService.product.findUnique({ 
-				where: { id }
+				where: { id },
+				include: DEFAULT_OMIT_QUERY
 			});
 
 			if(!res) {// si no hay respuesta válida devolvemos error
@@ -130,16 +140,26 @@ export class ProductsService {
 
 			await this._validUUID(id);
 
-			let product = {
-				...updateProductDto
-			}
+			const { images = [], ...product} = updateProductDto;
 
-			const data = this._mapProductToDatabase(product as Product)
+			const data = this._mapProductToDatabase(product);
 
+			/* 
 			const res  = await this._prismaService.product.update({ 
-				data,
+				data: {
+					...data,
+					images: images?.length > 0 ? {
+						deleteMany: {},
+						create: images.map((url) => ({ url }))
+					} : {}
+				},
 				where: { id }
-			});
+			}); 
+			*/
+
+			const res = await this._prismaService.$transaction(async tx => (
+				await this._transacctionCb({ ...data, images}, id, tx)
+			) )
 
 			this._logger.log(res);
 
@@ -155,8 +175,8 @@ export class ProductsService {
 
 			await this._validUUID(id)
 
-			const res = await this._prismaService.product.delete({ 
-				where: { 
+			const res = await this._prismaService.product.delete({
+				where: {
 					id 
 				}
 			});
@@ -170,9 +190,36 @@ export class ProductsService {
 		}
 	}
 
-	private _mapProductToDatabase = (product: Product): CreateProductDto | UpdateProductDto => {
+	clearDatabase = async (): Promise<boolean> => {
 
-		const sizesMapped = product.sizes.map( s => s.toUpperCase() );
+		const { count, ...res } = await this._prismaService.product.deleteMany({
+			where: {}
+		})
+
+		this._logger.log({ rowsDeleted: count});
+
+		return !!res;
+	}
+
+	private _transacctionCb = async ({images = [], ...payload }: UpdateProductDto, id: string, tx: any ) => {
+
+		const product = await tx.product.update({ 
+			data: {
+				...payload,
+				images: images?.length > 0 ? {
+					deleteMany: {},
+					create: images.map((url) => ({ url }))
+				} : {}
+			},
+			where: { id }
+		});
+
+		return product;
+	}
+
+	private _mapProductToDatabase = (product: CreateProductDto | UpdateProductDto): CreateProductDto | UpdateProductDto => {
+
+		const sizesMapped = product.sizes && product.sizes.map( s => s.toUpperCase() );
 			
 		if(!product.slug){
 			product.slug = this._mapSlug(product as CreateProductDto);

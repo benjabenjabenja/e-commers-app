@@ -15,6 +15,7 @@ import {
     VALID_TYPES_ACCEPTED, 
     VALID_TYPES_ACCEPTES_SHIRTS
 } from "../../utils/consts.js";
+import { ProductImage } from "../entities/product-image.entity.js";
 
 export class CreateProductDto {
     @IsString()
@@ -47,7 +48,7 @@ export class CreateProductDto {
     @IsIn(VALID_GENDERS_ACCEPTED)// 'men'|'women'|'kid'|'unisex'
     gender: string; 
 
-    @IsString({ each: true })
+    @IsString({ each: true})
     @IsArray()
     @IsOptional()
     images?: string[];

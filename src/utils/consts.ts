@@ -43,3 +43,12 @@ export const DEFAULT_MESSAGES = {
     ERROR_CREATING_PRODUCT: 'Error creating a new product - check logs',
     BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`
 }
+
+export const DEFAULT_OMIT_QUERY = {
+    images: {
+        omit: {
+            prodcutId: true,
+            id: true
+        }
+    }
+}
