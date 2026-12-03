@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "Product" ADD COLUMN     "description" TEXT,
+ADD COLUMN     "tags" TEXT[],
+ALTER COLUMN "sizes" DROP DEFAULT,
+ALTER COLUMN "stock" DROP NOT NULL,
+ALTER COLUMN "price" DROP NOT NULL,
+ALTER COLUMN "slug" DROP NOT NULL;
