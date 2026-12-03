@@ -4,7 +4,7 @@ import { UpdateProductDto } from './dto/update-product.dto.js';
 import { isUUID } from 'class-validator';
 // Prisma
 import { PrismaService } from '../prisma/prisma.service.js';
-import { Product, ProductImage } from '../generated/prisma/client.js';
+import { Product } from '../generated/prisma/client.js';
 
 // Entities
 //import { Product } from './entities/index.js'
