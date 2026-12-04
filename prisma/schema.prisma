@@ -32,3 +32,14 @@ model ProductImage {
   prodcutId String  @db.Uuid
   product   Product @relation(fields: [prodcutId], references: [id], onDelete: Cascade)
 }
+
+model User {
+  id         String   @id @default(uuid()) @db.Uuid
+  email      String   @unique   
+  password   String
+  full_name  String
+  is_active  Boolean  @default(true)
+  created_at DateTime @default(now()) @db.Timestamptz
+  updated_at DateTime @updatedAt @db.Timestamptz
+  roles      String[]
+}
