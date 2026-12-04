@@ -54,7 +54,7 @@ export const DEFAULT_MESSAGES = {
     NOT_FOUND_PRODUCT_ID: (id: string) => `Product id: ${id} not found`,
     NOT_FOUND_PRODUCT_TERM: (term: string) => `Product ${term} not found`,
     NOT_VALID_ID: (id: string) => `Id given do not exist in data base - ID: ${id}`,
-    ERROR_CREATING_PRODUCT: 'Error creating a new product - check logs',
+    ERROR_UNEXPECTED: 'Unexpected Error - check logs',
     BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`,
     USER_UNAUTHORIZE: 'Email or Password incorrect'
 }

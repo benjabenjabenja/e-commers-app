@@ -72,10 +72,18 @@ export class AuthService {
 				}
 			})
 
-			const compare = !bcrypt.compareSync(password, passwordDb);
+			const compare = bcrypt.compareSync(password, passwordDb);
 
-			if(!emailDb || !compare) {
-				handleErrors(
+			if(!emailDb) {
+				throw handleErrors(
+					new UnauthorizedException(DEFAULT_MESSAGES.USER_UNAUTHORIZE), 
+					this._logger,
+					LOGGER_SERVICES_TYPES.AUTH
+				);
+			}
+
+			if(!compare) {
+				throw handleErrors(
 					new UnauthorizedException(DEFAULT_MESSAGES.USER_UNAUTHORIZE), 
 					this._logger,
 					LOGGER_SERVICES_TYPES.AUTH
@@ -88,7 +96,7 @@ export class AuthService {
 			}
 			
 		} catch (error) {
-			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH)
+			throw handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH)
 		}
 	}
 
