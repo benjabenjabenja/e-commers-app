@@ -1,15 +1,20 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { ResgisterUserDto } from './dto/register.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import bcrypt from 'bcrypt';
 
+import { User } from '../generated/prisma/client.js';
+// DTOs
+import { LoginUserDto, RegisterUserDto } from './dto/index.js';
 // Utils
 import { 
 	LOGGER_SERVICES_TYPES, 
 	ROLES_API 
 } from '../utils/enums.js';
 import { handleErrors } from '../utils/functions.js';
-import { DEFAULT_ENCRYPT_SALT_OR_ROUND, DEFAULT_SMILE_FACE } from '../utils/consts.js';
+import { 
+	DEFAULT_ENCRYPT_SALT_OR_ROUND, 
+	DEFAULT_SMILE_FACE 
+} from '../utils/consts.js';
 
 @Injectable()
 export class AuthService {
@@ -21,25 +26,44 @@ export class AuthService {
 		private readonly _prismaService: PrismaService
 	){}
 
-	async create({password, roles = [], ...dto}: ResgisterUserDto): Promise<any> {
+	async create({password, email, fullName, roles = [], ...dto}: RegisterUserDto): Promise<User | undefined> {
 		try {
+
 			const user = {
 				...dto,
 				roles: [
 					...(roles ? roles : []),
 					ROLES_API.NORMAL
 				],
+				email,
+				full_name: fullName,
 				password: bcrypt.hashSync(password, DEFAULT_ENCRYPT_SALT_OR_ROUND)
-			}
-			const {password: dbPassword, ...res} = await this._prismaService.user.create(user as any);
+			} as any;
+
+			const {
+				password: dbPassword, 
+				...res
+			} = await this._prismaService.user.create({
+				data: user
+			});
 
 			return {
 				...res,
 				password: DEFAULT_SMILE_FACE
-			}
+			} as User
 			
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			this._logger.error(error)
+			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH);
+		}
+	}
+
+	async login({ email, password }: LoginUserDto) {
+
+		try {
+			
+		} catch (error) {
+			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH)
 		}
 	}
 

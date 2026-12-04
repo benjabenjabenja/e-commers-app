@@ -26,7 +26,7 @@ export class SeedService {
 			return !!res;
 			
 		} catch (error) {
-			throw  handleErrors(error, this._logger.error);
+			throw  handleErrors(error, this._logger);
 		}
 		
 	}
@@ -49,7 +49,7 @@ export class SeedService {
 			return res;
 
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 		}
 
 	}

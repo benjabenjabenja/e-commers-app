@@ -50,7 +50,7 @@ export class ProductsService {
 
 		} catch (error) {
 			this._logger.error(error);
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 		}
 	}
 
@@ -69,7 +69,7 @@ export class ProductsService {
 			return res;
 
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 		}
 
 	}
@@ -97,13 +97,13 @@ export class ProductsService {
 					detail: {
 						message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT_TERM(term)
 					}
-				}, this._logger.error)
+				}, this._logger)
 			}
 
 			return res;
 			
 		} catch (error) {
-			throw handleErrors(error, this._logger.error)
+			throw handleErrors(error, this._logger)
 		}
 	}
 
@@ -123,7 +123,7 @@ export class ProductsService {
 							message: DEFAULT_MESSAGES.NOT_FOUND_PRODUCT_ID(id)
 						}
 					}, 
-					this._logger.error
+					this._logger
 				);
 			}
 			
@@ -132,7 +132,7 @@ export class ProductsService {
 			return res;
 			
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 		}
 	}
 
@@ -168,7 +168,7 @@ export class ProductsService {
 			return res;
 			
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 		}
 	}
 
@@ -188,7 +188,7 @@ export class ProductsService {
 			return !!res;
 
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 		}
 	}
 
@@ -256,7 +256,7 @@ export class ProductsService {
 						message: DEFAULT_MESSAGES.NOT_VALID_ID(id)
 					}
 				}, 
-				this._logger.error
+				this._logger
 			);
 		}
 	}

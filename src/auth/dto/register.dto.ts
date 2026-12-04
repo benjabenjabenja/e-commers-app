@@ -10,9 +10,8 @@ import {
 // Utils
 import { MIN_NUMBER, VALIDATORS_PASSORD } from "../../utils/consts.js";
 
-export class ResgisterUserDto {
+export class RegisterUserDto {
 
-    @IsString()
     @IsEmail()
     email: string;
 

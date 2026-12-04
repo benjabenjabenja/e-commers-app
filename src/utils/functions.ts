@@ -1,6 +1,7 @@
 import { 
     BadRequestException, 
-    InternalServerErrorException 
+    InternalServerErrorException, 
+    Logger
 } from "@nestjs/common";
 // enum
 import { ERROR_CODES_EXCEPTIONS } from "./enums.js";
@@ -9,8 +10,8 @@ import {
     DEFAULT_MESSAGES,
 } from "./consts.js";
 
-export function handleErrors(error: any, logger: (args: any) => void) {
-    logger(error.detail);
+export function handleErrors(error: any, logger: Logger, context: string = 'service') {
+    logger.error(error.detail, context);
     
     if(error.code === ERROR_CODES_EXCEPTIONS.BAD_REQUEST){
         throw new BadRequestException(DEFAULT_MESSAGES.BAD_REQUEST_EXCEPTION(error));
