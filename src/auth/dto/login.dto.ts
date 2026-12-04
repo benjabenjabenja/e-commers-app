@@ -1,6 +1,4 @@
-import { IsEmail, IsString, Matches, MaxLength, MinLength } from "class-validator";
-// Utils
-import { VALIDATORS_PASSORD } from "../../utils/consts.js";
+import { IsEmail, IsString } from "class-validator";
 
 export class LoginUserDto {
     @IsEmail()
