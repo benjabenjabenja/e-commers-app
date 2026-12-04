@@ -6,6 +6,7 @@ import { LoginUserDto } from './dto/login.dto.js';
 
 @Controller('auth')
 export class AuthController {
+	
 	constructor(private readonly authService: AuthService) {}
 
 	@Post('register')

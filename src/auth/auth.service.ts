@@ -16,6 +16,8 @@ import {
 	DEFAULT_MESSAGES, 
 	DEFAULT_SMILE_FACE 
 } from '../utils/consts.js';
+import { JwtPayload } from './interfaces/jwt-payload.interface.js';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
@@ -24,10 +26,11 @@ export class AuthService {
 
 	constructor(
 		@Inject()
-		private readonly _prismaService: PrismaService
+		private readonly _prismaService: PrismaService,
+		private readonly _jwtService: JwtService
 	){}
 
-	async create({password, email, fullName, roles = [], ...dto}: RegisterUserDto): Promise<User | undefined> {
+	async create({password, email, fullName, roles = [], ...dto}: RegisterUserDto): Promise<User & {t: string} | undefined> {
 		try {
 
 			const user = {
@@ -48,10 +51,13 @@ export class AuthService {
 				}
 			});
 
+			const token = this._getJwtToken({ email, roles });
+
 			return {
 				...res,
-				password: DEFAULT_SMILE_FACE
-			} as User
+				password: DEFAULT_SMILE_FACE,
+				t: token
+			}
 			
 		} catch (error) {
 			this._logger.error(error)
@@ -59,13 +65,14 @@ export class AuthService {
 		}
 	}
 
-	async login({ email, password }: LoginUserDto): Promise<{email: string, password: string} | undefined> {
+	async login({ email, password }: LoginUserDto): Promise<{email: string, password: string, t: string} | undefined> {
 
 		try {
 
 			const { 
 				email: emailDb, 
-				password: passwordDb
+				password: passwordDb, 
+				roles = []
 			} = await this._prismaService.user.findUniqueOrThrow({
 				where: {
 					email
@@ -90,14 +97,23 @@ export class AuthService {
 				);
 			}
 
+			const token = this._getJwtToken({ email, roles });
+
 			return {
 				email,
-				password: DEFAULT_SMILE_FACE
+				password: DEFAULT_SMILE_FACE,
+				t: token 
 			}
 			
 		} catch (error) {
 			throw handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH)
 		}
+
+	}
+
+	private _getJwtToken(payload: JwtPayload): string {
+		const t = this._jwtService.sign(payload);
+		return t;
 	}
 
 }
