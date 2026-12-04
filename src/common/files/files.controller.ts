@@ -19,11 +19,14 @@ import { FilesService } from './files.service.js';
 import { FD_KEY_FILE } from '../../utils/consts.js';
 import { handleErrors } from '../../utils/functions.js';
 import { FILE_FILTER, FILE_NAMER } from './helpers/index.js';
+import { ConfigService } from '@nestjs/config';
+
 
 @Controller('files')
 export class FilesController {
   	constructor(
-		private readonly _filesService: FilesService
+		private readonly _filesService: FilesService,
+		private readonly _configService: ConfigService
 	) {}
 
 	@Get('product/:fileName')
@@ -45,7 +48,7 @@ export class FilesController {
 		}),
 	)
 	async uploadProductFile(
-		@UploadedFile(ParseFilePipe) file: File
+		@UploadedFile(ParseFilePipe) file: { filename: string }
 	) {
 		if(!file) {
 			throw handleErrors(
@@ -53,8 +56,8 @@ export class FilesController {
 				console.error
 			);
 		}
-		
-		return await this._filesService.uploadFile(file);
+		const secureUrl = `${this._configService.get('HOST_API')}/files/products/${file.filename}`
+		return { secureUrl }//await this._filesService.uploadFile(file);
 	}
 
 }

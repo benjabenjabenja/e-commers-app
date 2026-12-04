@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { 
+	BadRequestException, 
+	Injectable, 
+	Logger 
+} from '@nestjs/common';
 import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 
@@ -16,14 +20,17 @@ export class FilesService {
 	private _logger: Logger = new Logger(LOGGER_SERVICES_TYPES.FILE);
 
 	async uploadFile(file: File): Promise<string> {
+
 		try {
 
 			this._logger.log({ file })
+			return file.name;
 
-			return file.name
 		} catch (error) {
 			throw handleErrors(error, this._logger.error);
+
 		}
+
 	}
 
 	async findFile(fileName: string) {
@@ -32,19 +39,22 @@ export class FilesService {
 
 			const path = `../../${DEFAULT_STATIC_FOLDER}/${DEFAULT_PRODUCTS_FOLDER}`;
 			const folder = join(
-				__dirname, 
+				__dirname,
 				path,
 				fileName
 			);
 
 			if(!existsSync(folder)) {
-				throw handleErrors(new BadRequestException('No image provide'), this._logger.error);
+				throw handleErrors(
+					new BadRequestException('No image provide'), 
+					this._logger.error
+				);
 			}
 
 			return folder;
 			
 		} catch (error) {
-			throw handleErrors(error, this._logger.error)
+			throw handleErrors(error, this._logger.error);
 		}
 
 	}

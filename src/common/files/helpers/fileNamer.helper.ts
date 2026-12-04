@@ -2,7 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { diskStorage } from 'multer';
-import { DEFAULT_PRODUCTS_FOLDER, DEFAULT_STATIC_FOLDER } from '../../../utils/consts.js';
+// Utils
+import { 
+    DEFAULT_PRODUCTS_FOLDER, 
+    DEFAULT_STATIC_FOLDER 
+} from '../../../utils/consts.js';
 import { getMimeType } from '../../../utils/functions.js';
 
 export const FILE_NAMER = diskStorage({
