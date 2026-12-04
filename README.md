@@ -5,7 +5,7 @@
 
 ## Description
 
-- Seccion 10 del curos de NESTJS - Fernando Herrera - Udemy. 
+- Seccion 10 del curso de NESTJS - Fernando Herrera - Udemy. 
 __[NOTA] En vez de usar TypoORM se utilizara Prisma.__
 
 ## E-commers-app API

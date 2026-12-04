@@ -8,6 +8,7 @@ import { Product } from '../generated/prisma/client.js';
 
 // Entities
 //import { Product } from './entities/index.js'
+
 // Utils
 import { handleErrors } from '../utils/functions.js';
 import { 
@@ -16,11 +17,12 @@ import {
 	DEFAULT_OMIT_QUERY
 } from '../utils/consts.js';
 import { PaginationDto } from '../common/dtos/pagination.dto.js';
+import { LOGGER_SERVICES_TYPES } from '../utils/enums.js';
 
 @Injectable()
 export class ProductsService {
 
-	private _logger = new Logger('ProductsService');
+	private _logger = new Logger(LOGGER_SERVICES_TYPES.PRODUCT);
 
 	constructor(
 		private readonly _prismaService: PrismaService

@@ -23,6 +23,21 @@ export enum VALID_TYPES_SHIRTS {
     XXXL = 'XXXL'
 }
 
+export enum VALID_EXTENCION {
+    JPEG = 'jpeg',
+    PNG = 'png',
+    WEBP = 'webp',
+    JPG = 'jpg',
+    JIJF = 'jijf',
+    GIF = 'gif'
+}
+
 export enum ERROR_CODES_EXCEPTIONS {
     BAD_REQUEST  = 23505
+}
+
+export enum LOGGER_SERVICES_TYPES {
+    FILE = 'FileService',
+    SEED = 'SeedService',
+    PRODUCT = 'ProductsService'
 }

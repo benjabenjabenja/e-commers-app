@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { Logger, ValidationPipe } from '@nestjs/common';
 
 import { AppModule } from './app.module.js';
 
@@ -11,10 +11,12 @@ import {
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
+	const logger = new Logger('Main');
 
 	app.enableShutdownHooks();
 
 	const prefix: string = DEAFULT_PREFIX_API;
+	const PORT = process.env.PORT ?? DEFAULT_PORT
 
 	app.setGlobalPrefix(prefix);
 
@@ -27,6 +29,8 @@ async function bootstrap() {
 		}
 	}));
 
-  await app.listen(process.env.PORT ?? DEFAULT_PORT);
+  	await app.listen(PORT);
+
+	logger.log(`App running on ${PORT}`);
 }
 await bootstrap();

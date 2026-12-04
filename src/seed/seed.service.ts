@@ -1,14 +1,17 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ProductsService } from '../products/products.service.js';
-import { handleErrors } from '../utils/functions.js';
-import { initialData } from '../utils/seed.js';
 import { CreateProductDto } from '../products/dto/create-product.dto.js';
+// Types
 import { Product } from '../generated/prisma/client.js';
+// Utils
+import { initialData } from '../utils/seed.js';
+import { handleErrors } from '../utils/functions.js';
+import { LOGGER_SERVICES_TYPES } from '../utils/enums.js';
 
 @Injectable()
 export class SeedService {
 
-	private _logger: Logger = new Logger('SeedService');
+	private _logger: Logger = new Logger(LOGGER_SERVICES_TYPES.SEED);
 
 	constructor(
 		@Inject()

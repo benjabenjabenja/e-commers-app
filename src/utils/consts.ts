@@ -9,6 +9,11 @@ export const DEAFULT_PREFIX_API: string = 'api';
 
 export const DEFAULT_TAKE: number = 10;
 
+export const FD_KEY_FILE: string = 'file';
+export const DEFAULT_STATIC_FOLDER = 'static';
+export const DEFAULT_PRODUCTS_FOLDER = 'products';
+export const DEFAULT_PUBLIC_FOLDER = 'public';
+
 // minimo valor aceptado
 export const MIN_NUMBER: number = 1;
 
