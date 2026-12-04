@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import bcrypt from 'bcrypt';
 
@@ -13,6 +13,7 @@ import {
 import { handleErrors } from '../utils/functions.js';
 import { 
 	DEFAULT_ENCRYPT_SALT_OR_ROUND, 
+	DEFAULT_MESSAGES, 
 	DEFAULT_SMILE_FACE 
 } from '../utils/consts.js';
 
@@ -40,11 +41,11 @@ export class AuthService {
 				password: bcrypt.hashSync(password, DEFAULT_ENCRYPT_SALT_OR_ROUND)
 			} as any;
 
-			const {
-				password: dbPassword, 
-				...res
-			} = await this._prismaService.user.create({
-				data: user
+			const res = await this._prismaService.user.create({
+				data: user,
+				omit: {
+					password: true
+				}
 			});
 
 			return {
@@ -58,9 +59,30 @@ export class AuthService {
 		}
 	}
 
-	async login({ email, password }: LoginUserDto) {
+	async login({ email, password }: LoginUserDto): Promise<{email: string, password: string} | undefined> {
 
 		try {
+
+			const { email: emailDb, password: passwordDb} = await this._prismaService.user.findUniqueOrThrow({
+				where: {
+					email
+				}
+			})
+
+			const compare = !bcrypt.compareSync(password, passwordDb);
+
+			if(!emailDb || !compare) {
+				handleErrors(
+					new UnauthorizedException(DEFAULT_MESSAGES.USER_NOT_EXIST), 
+					this._logger,
+					LOGGER_SERVICES_TYPES.AUTH
+				);
+			}
+
+			return {
+				email,
+				password: DEFAULT_SMILE_FACE
+			}
 			
 		} catch (error) {
 			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH)
