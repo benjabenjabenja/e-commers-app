@@ -39,7 +39,7 @@ export class AuthService {
 					...(roles ? roles : []),
 					ROLES_API.NORMAL
 				],
-				email,
+				email: email.toLowerCase(),
 				full_name: fullName,
 				password: bcrypt.hashSync(password, DEFAULT_ENCRYPT_SALT_OR_ROUND)
 			} as any;
@@ -75,7 +75,7 @@ export class AuthService {
 				roles = []
 			} = await this._prismaService.user.findUniqueOrThrow({
 				where: {
-					email
+					email: email.toLowerCase()
 				}
 			})
 
