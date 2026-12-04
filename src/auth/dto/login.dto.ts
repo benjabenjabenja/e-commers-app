@@ -7,12 +7,5 @@ export class LoginUserDto {
     email: string;
 
     @IsString()
-    @MinLength(VALIDATORS_PASSORD.MIN_LENGTH)
-    @MaxLength(VALIDATORS_PASSORD.MAX_LENGTH)
-    @Matches(
-        VALIDATORS_PASSORD.PATTERN, {
-            message: VALIDATORS_PASSORD.MESSAGE_PATTERN
-        }
-    )
     password: string;
 }

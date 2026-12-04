@@ -63,7 +63,10 @@ export class AuthService {
 
 		try {
 
-			const { email: emailDb, password: passwordDb} = await this._prismaService.user.findUniqueOrThrow({
+			const { 
+				email: emailDb, 
+				password: passwordDb
+			} = await this._prismaService.user.findUniqueOrThrow({
 				where: {
 					email
 				}
