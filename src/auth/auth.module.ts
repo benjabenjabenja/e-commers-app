@@ -41,7 +41,9 @@ import {
 
 	],
 	exports: [
-		JwtStategy
+		JwtStategy,
+		PassportModule,
+		JwtModule
 	]
 })
 export class AuthModule {}

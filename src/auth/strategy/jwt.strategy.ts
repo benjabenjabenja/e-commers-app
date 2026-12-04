@@ -1,7 +1,7 @@
 import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 import { ConfigService } from "@nestjs/config";
-import { BadRequestException, Injectable, Logger } from "@nestjs/common";
+import { BadRequestException, Inject, Injectable, Logger } from "@nestjs/common";
 import { User } from "../../generated/prisma/client.js";
 
 import { PrismaService } from "../../prisma/prisma.service.js";
@@ -23,12 +23,10 @@ export class JwtStategy extends PassportStrategy(Strategy) {
         private readonly _prismaService: PrismaService,
         private readonly _configService: ConfigService
     ){
-        super([
-            {
-                secretOrKey: _configService.get(DEFAULT_KEY_JWT),
-                jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken()   
-            }
-        ] as any)
+        super({
+            secretOrKey: _configService.getOrThrow<string>(DEFAULT_KEY_JWT),
+            jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken()   
+        });
     }
 
     async validate({ email }: JwtPayload): Promise<User | undefined> {
