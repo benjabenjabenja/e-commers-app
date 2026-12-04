@@ -73,7 +73,7 @@ export class AuthService {
 
 			if(!emailDb || !compare) {
 				handleErrors(
-					new UnauthorizedException(DEFAULT_MESSAGES.USER_NOT_EXIST), 
+					new UnauthorizedException(DEFAULT_MESSAGES.USER_UNAUTHORIZE), 
 					this._logger,
 					LOGGER_SERVICES_TYPES.AUTH
 				);

@@ -56,7 +56,7 @@ export const DEFAULT_MESSAGES = {
     NOT_VALID_ID: (id: string) => `Id given do not exist in data base - ID: ${id}`,
     ERROR_CREATING_PRODUCT: 'Error creating a new product - check logs',
     BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`,
-    USER_NOT_EXIST: 'Email or Password incorrect'
+    USER_UNAUTHORIZE: 'Email or Password incorrect'
 }
 
 export const DEFAULT_OMIT_QUERY = {
