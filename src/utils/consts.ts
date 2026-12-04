@@ -17,6 +17,13 @@ export const DEFAULT_STATIC_FOLDER = 'static';
 export const DEFAULT_PRODUCTS_FOLDER = 'products';
 export const DEFAULT_PUBLIC_FOLDER = 'public';
 
+export const DEFAULT_STRATEGY_JWT = 'jwt';
+export const DEFAULT_KEY_JWT = 'JWT_SECRET';
+
+export const DEFAULT_SIGN_OPTION = {
+    expiresIn: '2h'
+}
+
 // minimo valor aceptado
 export const MIN_NUMBER: number = 1;
 export const VALIDATORS_PASSORD = {
