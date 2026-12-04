@@ -40,7 +40,8 @@ export enum LOGGER_SERVICES_TYPES {
     FILE = 'FileService',
     SEED = 'SeedService',
     PRODUCT = 'ProductsService',
-    AUTH = 'AuthService'
+    AUTH = 'AuthService',
+    JWT = 'JwtStategy'
 }
 
 export enum ROLES_API {

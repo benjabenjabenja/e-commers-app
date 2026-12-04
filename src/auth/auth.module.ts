@@ -7,6 +7,8 @@ import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthService } from './auth.service.js';
 import { AuthController } from './auth.controller.js';
 
+import { JwtStategy } from './strategy/jwt.strategy.js';
+
 // Utils
 import { 
 	DEFAULT_STRATEGY_JWT,
@@ -17,10 +19,12 @@ import {
 @Module({
 	controllers: [AuthController],
 	providers: [
-		AuthService
+		AuthService,
+		JwtStategy
 	],
 	imports: [
 		PrismaModule,
+		ConfigModule,
 		PassportModule.register({
 			defaultStrategy: DEFAULT_STRATEGY_JWT
 		}),
@@ -35,6 +39,9 @@ import {
 			}
 		})
 
+	],
+	exports: [
+		JwtStategy
 	]
 })
 export class AuthModule {}
