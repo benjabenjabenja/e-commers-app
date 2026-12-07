@@ -18,8 +18,10 @@ import { UpdateProductDto } from './dto/update-product.dto.js';
 // Service
 import { ProductsService } from './products.service.js';
 import { PaginationDto } from '../common/dtos/pagination.dto.js';
+import { Auth } from '../auth/decorators/index.js';
 
 @Controller('products')
+@Auth()
 export class ProductsController {
   constructor(private readonly _productsService: ProductsService) {}
 
