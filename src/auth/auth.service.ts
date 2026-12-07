@@ -9,6 +9,7 @@ import { JwtService } from '@nestjs/jwt';
 import bcrypt from 'bcrypt';
 
 import { User } from '../generated/prisma/client.js';
+
 // DTOs
 import { LoginUserDto, RegisterUserDto } from './dto/index.js';
 // Interface

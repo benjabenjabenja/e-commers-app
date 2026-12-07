@@ -15,6 +15,7 @@ import { GetUserDecorator, RawHeadersDecorator } from './decorators/index.js';
 // Types
 import { type User } from '../generated/prisma/client.js';
 
+
 @Controller('auth')
 export class AuthController {
 
@@ -47,14 +48,20 @@ export class AuthController {
 	){
 
 		const { data: email } = userEmail;
-
-		console.log({ rawHeader })
 		
 		return {
 			ok: true,
 			message: `private route`,
 			data: email ?? data
 		}
+	}
+
+	@Get('routeWithRoles')
+	@UseGuards(AuthGuard())
+	privateRouteWithRoles(
+		@GetUserDecorator() user: { data: User }
+	){
+
 	}
 
 }

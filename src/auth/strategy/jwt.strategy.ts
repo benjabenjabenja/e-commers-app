@@ -1,9 +1,9 @@
 import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 import { ConfigService } from "@nestjs/config";
-import { BadRequestException, Inject, Injectable, Logger } from "@nestjs/common";
-import { User } from "../../generated/prisma/client.js";
+import { BadRequestException, Injectable, Logger } from "@nestjs/common";
 
+import { User } from "../../generated/prisma/client.js";
 import { PrismaService } from "../../prisma/prisma.service.js";
 
 // Interface
@@ -12,7 +12,11 @@ import { JwtPayload } from "../interfaces/jwt-payload.interface.js";
 // Utils
 import { handleErrors } from "../../utils/functions.js";
 import { LOGGER_SERVICES_TYPES } from "../../utils/enums.js";
-import { DEFAULT_KEY_JWT, DEFAULT_OMIT_USER, DEFAULT_SMILE_FACE } from "../../utils/consts.js";
+import { 
+    DEFAULT_KEY_JWT, 
+    DEFAULT_OMIT_USER, 
+    DEFAULT_SMILE_FACE 
+} from "../../utils/consts.js";
 
 @Injectable()
 export class JwtStategy extends PassportStrategy(Strategy) {
