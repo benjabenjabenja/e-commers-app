@@ -46,5 +46,10 @@ export enum LOGGER_SERVICES_TYPES {
 
 export enum ROLES_API {
     ADMIN = 'ADMIN',
-    NORMAL = 'NORMAL'
+    NORMAL = 'NORMAL',
+    SUPER_USER = 'SUPER-USER'
+}
+
+export enum KEY_VALID_GUARDS {
+    ROLES = 'roles'
 }

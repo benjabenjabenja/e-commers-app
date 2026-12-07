@@ -3,18 +3,28 @@ import {
 	 Post, 
 	 Body, 
 	 Get, 
-	 UseGuards
+	 UseGuards,
+	 SetMetadata
 } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
+// Guards
 import { AuthGuard } from '@nestjs/passport';
+import { RolesGuard } from './guards/roles/roles.guard.js';
 // DTOs
 import { RegisterUserDto } from './dto/register.dto.js';
 import { LoginUserDto } from './dto/login.dto.js';
 // Decorators
-import { GetUserDecorator, RawHeadersDecorator } from './decorators/index.js';
+import { 
+	Auth,
+	GetUserDecorator, 
+	RawHeadersDecorator, 
+	RolesProtected
+} from './decorators/index.js';
 // Types
 import { type User } from '../generated/prisma/client.js';
-
+// Uitls
+import { KEY_VALID_GUARDS, ROLES_API } from '../utils/enums.js';
+import { VALID_ROLES } from './interfaces/valid-roles.interfaces.js';
 
 @Controller('auth')
 export class AuthController {
@@ -56,11 +66,30 @@ export class AuthController {
 		}
 	}
 
-	@Get('routeWithRoles')
-	@UseGuards(AuthGuard())
+	@Get('route-private-with-roles')
+	/* // Una forfma de hacerlo
+	@SetMetadata(KEY_VALID_GUARDS.ROLES, [
+		ROLES_API.ADMIN, 
+		ROLES_API.SUPER_USER
+	]) 
+	*/
+	/* @RolesProtected( // Otra forma de hacerlo
+		VALID_ROLES.ADMIN, 
+		VALID_ROLES.SUPER_USER
+	)
+	@UseGuards(AuthGuard(), RolesGuard) */
+	@Auth(
+		VALID_ROLES.ADMIN, 
+		VALID_ROLES.SUPER_USER
+	)
 	privateRouteWithRoles(
 		@GetUserDecorator() user: { data: User }
 	){
+		return {
+			ok: true,
+			message: 'private route 2',
+			user: user.data
+		}
 
 	}
 

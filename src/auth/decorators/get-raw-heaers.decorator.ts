@@ -17,7 +17,7 @@ const myDecorator = (data: string, ctx: ExecutionContext) => {
         );
     }
     
-    return rawHeaders
+    return rawHeaders;
 }
 
-export const RawHeadersDecorator = createParamDecorator(myDecorator)
+export const RawHeadersDecorator = createParamDecorator(myDecorator);

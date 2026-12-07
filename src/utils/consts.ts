@@ -1,3 +1,5 @@
+import { VALID_ROLES } from "../auth/interfaces/valid-roles.interfaces.js";
+import { User } from "../generated/prisma/client.js";
 import { 
     GENDERS, 
     VALID_TYPES, 
@@ -64,7 +66,10 @@ export const DEFAULT_MESSAGES = {
     ERROR_UNEXPECTED: 'Unexpected Error - check logs',
     BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`,
     USER_UNAUTHORIZE: 'Email or Password incorrect',
-    INTERNAL_SERVER_ERROR: 'Internal server error - check logs'
+    INTERNAL_SERVER_ERROR: 'Internal server error - check logs',
+    FORBIDEN_EXCEPTION_MESSAGE: (userName: string, roles: VALID_ROLES) => (
+        `Invalid role for User ${userName} - accepted roles ${roles}`
+    )
 }
 
 export const DEFAULT_OMIT_QUERY = {
