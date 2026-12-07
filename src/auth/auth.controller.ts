@@ -3,16 +3,16 @@ import {
 	 Post, 
 	 Body, 
 	 Get, 
-	 UseGuards, 
-	 Req
+	 UseGuards
 } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { AuthGuard } from '@nestjs/passport';
-import { type Request } from 'express';
 // DTOs
 import { RegisterUserDto } from './dto/register.dto.js';
 import { LoginUserDto } from './dto/login.dto.js';
-import { GetUserDecorator } from './decorators/get-user.decorator.js';
+// Decorators
+import { GetUserDecorator, RawHeadersDecorator } from './decorators/index.js';
+// Types
 import { type User } from '../generated/prisma/client.js';
 
 @Controller('auth')
@@ -41,14 +41,14 @@ export class AuthController {
 	@Get('private')
 	@UseGuards(AuthGuard())
 	async testingPrivateRoute(
-		// @Req() request: Request
 		@GetUserDecorator() { data }: { data: User },
-		@GetUserDecorator('email') userEmail: { data: string }
+		@GetUserDecorator('email') userEmail: { data: string },
+		@RawHeadersDecorator() rawHeader: string
 	){
 
-		const { data: email } = userEmail
+		const { data: email } = userEmail;
 
-		console.log({ user: data, userEmail })
+		console.log({ rawHeader })
 		
 		return {
 			ok: true,
