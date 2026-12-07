@@ -82,7 +82,7 @@ export class AuthController {
 		VALID_ROLES.ADMIN, 
 		VALID_ROLES.SUPER_USER
 	)
-	privateRouteWithRoles(
+	async privateRouteWithRoles(
 		@GetUserDecorator() user: { data: User }
 	){
 		return {
