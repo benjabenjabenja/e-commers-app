@@ -63,7 +63,8 @@ export const DEFAULT_MESSAGES = {
     NOT_VALID_ID: (id: string) => `Id given do not exist in data base - ID: ${id}`,
     ERROR_UNEXPECTED: 'Unexpected Error - check logs',
     BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`,
-    USER_UNAUTHORIZE: 'Email or Password incorrect'
+    USER_UNAUTHORIZE: 'Email or Password incorrect',
+    INTERNAL_SERVER_ERROR: 'Internal server error - check logs'
 }
 
 export const DEFAULT_OMIT_QUERY = {
@@ -72,5 +73,11 @@ export const DEFAULT_OMIT_QUERY = {
             prodcutId: true,
             id: true
         }
+    }
+}
+
+export const DEFAULT_OMIT_USER = {
+    omit: {
+        password: true
     }
 }

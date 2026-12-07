@@ -1,10 +1,18 @@
-import { BadRequestException, Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { 
+	Inject, 
+	Injectable, 
+	Logger, 
+	UnauthorizedException 
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { JwtService } from '@nestjs/jwt';
 import bcrypt from 'bcrypt';
 
 import { User } from '../generated/prisma/client.js';
 // DTOs
 import { LoginUserDto, RegisterUserDto } from './dto/index.js';
+// Interface
+import { JwtPayload } from './interfaces/jwt-payload.interface.js';
 // Utils
 import { 
 	LOGGER_SERVICES_TYPES, 
@@ -16,8 +24,6 @@ import {
 	DEFAULT_MESSAGES, 
 	DEFAULT_SMILE_FACE 
 } from '../utils/consts.js';
-import { JwtPayload } from './interfaces/jwt-payload.interface.js';
-import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {

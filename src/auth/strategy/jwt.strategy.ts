@@ -12,7 +12,7 @@ import { JwtPayload } from "../interfaces/jwt-payload.interface.js";
 // Utils
 import { handleErrors } from "../../utils/functions.js";
 import { LOGGER_SERVICES_TYPES } from "../../utils/enums.js";
-import { DEFAULT_KEY_JWT, DEFAULT_SMILE_FACE } from "../../utils/consts.js";
+import { DEFAULT_KEY_JWT, DEFAULT_OMIT_USER, DEFAULT_SMILE_FACE } from "../../utils/consts.js";
 
 @Injectable()
 export class JwtStategy extends PassportStrategy(Strategy) {
@@ -44,9 +44,7 @@ export class JwtStategy extends PassportStrategy(Strategy) {
                 where: {
                     email
                 },
-                omit: {
-                    password: true
-                }
+                ...DEFAULT_OMIT_USER
             });
 
             if(!user) {
