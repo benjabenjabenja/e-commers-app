@@ -2,6 +2,7 @@ import {
 	BadRequestException,
 	Controller, 
 	Get, 
+	Logger, 
 	Param, 
 	ParseFilePipe,
 	Post, 
@@ -53,7 +54,7 @@ export class FilesController {
 		if(!file) {
 			throw handleErrors(
 				new BadRequestException('Make sure that is an image'), 
-				console.error
+				new Logger('FilesService')
 			);
 		}
 		const secureUrl = `${this._configService.get('HOST_API')}/files/products/${file.filename}`

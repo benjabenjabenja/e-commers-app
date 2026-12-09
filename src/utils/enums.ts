@@ -39,5 +39,17 @@ export enum ERROR_CODES_EXCEPTIONS {
 export enum LOGGER_SERVICES_TYPES {
     FILE = 'FileService',
     SEED = 'SeedService',
-    PRODUCT = 'ProductsService'
+    PRODUCT = 'ProductsService',
+    AUTH = 'AuthService',
+    JWT = 'JwtStategy'
+}
+
+export enum ROLES_API {
+    ADMIN = 'ADMIN',
+    NORMAL = 'NORMAL',
+    SUPER_USER = 'SUPER-USER'
+}
+
+export enum KEY_VALID_GUARDS {
+    ROLES = 'roles'
 }

@@ -1,3 +1,5 @@
+import { VALID_ROLES } from "../auth/interfaces/valid-roles.interfaces.js";
+import { User } from "../generated/prisma/client.js";
 import { 
     GENDERS, 
     VALID_TYPES, 
@@ -9,13 +11,29 @@ export const DEAFULT_PREFIX_API: string = 'api';
 
 export const DEFAULT_TAKE: number = 10;
 
+export const DEFAULT_ENCRYPT_SALT_OR_ROUND = 10;
+export const DEFAULT_SMILE_FACE = ":D"
+
 export const FD_KEY_FILE: string = 'file';
 export const DEFAULT_STATIC_FOLDER = 'static';
 export const DEFAULT_PRODUCTS_FOLDER = 'products';
 export const DEFAULT_PUBLIC_FOLDER = 'public';
 
+export const DEFAULT_STRATEGY_JWT = 'jwt';
+export const DEFAULT_KEY_JWT = 'JWT_SECRET';
+
+export const DEFAULT_SIGN_OPTION = {
+    expiresIn: '2h'
+}
+
 // minimo valor aceptado
 export const MIN_NUMBER: number = 1;
+export const VALIDATORS_PASSORD = {
+    MIN_LENGTH: 6,
+    MAX_LENGTH: 20,
+    PATTERN: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&*()_+\-=[\]{};':"\\|,.<>/?!`~]).{8,}$/,
+    MESSAGE_PATTERN: 'The password must contain Uppercase and Lowercase letter, a number and special character [no included: !,#, blank space, accent]'
+}
 
 export const VALID_GENDERS_ACCEPTED: string[] = [
     GENDERS.MEN,
@@ -45,8 +63,13 @@ export const DEFAULT_MESSAGES = {
     NOT_FOUND_PRODUCT_ID: (id: string) => `Product id: ${id} not found`,
     NOT_FOUND_PRODUCT_TERM: (term: string) => `Product ${term} not found`,
     NOT_VALID_ID: (id: string) => `Id given do not exist in data base - ID: ${id}`,
-    ERROR_CREATING_PRODUCT: 'Error creating a new product - check logs',
-    BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`
+    ERROR_UNEXPECTED: 'Unexpected Error - check logs',
+    BAD_REQUEST_EXCEPTION: (error: any) => `Bad request exception - detail: ${error.detail}`,
+    USER_UNAUTHORIZE: 'Email or Password incorrect',
+    INTERNAL_SERVER_ERROR: 'Internal server error - check logs',
+    FORBIDEN_EXCEPTION_MESSAGE: (userName: string, roles: VALID_ROLES) => (
+        `Invalid role for User ${userName} - accepted roles ${roles}`
+    )
 }
 
 export const DEFAULT_OMIT_QUERY = {
@@ -55,5 +78,11 @@ export const DEFAULT_OMIT_QUERY = {
             prodcutId: true,
             id: true
         }
+    }
+}
+
+export const DEFAULT_OMIT_USER = {
+    omit: {
+        password: true
     }
 }

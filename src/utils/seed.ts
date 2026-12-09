@@ -1,3 +1,5 @@
+import { User } from "../generated/prisma/client.js";
+
 interface SeedProduct {
     description: string;
     images: string[];
@@ -17,6 +19,7 @@ type ValidTypes = 'shirts'|'pants'|'hoodies'|'hats';
 
 interface SeedData {
     products: SeedProduct [];
+    users: Omit<User, "id">[];
 }
 
 
@@ -37,7 +40,7 @@ export const initialData: SeedData = {
             title: "Men’s Chill Crew Neck Sweatshirt",
             gender: 'men'
         },
-        {
+        /* {
             description: "The Men's Quilted Shirt Jacket features a uniquely fit, quilted design for warmth and mobility in cold weather seasons. With an overall street-smart aesthetic, the jacket features subtle silicone injected Tesla logos below the back collar and on the right sleeve, as well as custom matte metal zipper pulls. Made from 87% nylon and 13% polyurethane.",
             images: [
                 '1740507-00-A_0_2000.jpg',
@@ -803,6 +806,53 @@ export const initialData: SeedData = {
             tags: ['shirt'],
             title: "Kids Corp Jacket",
             gender: 'kid'
+        }, */
+    ],
+    users: [
+        {
+            created_at: new Date(),
+            email: 'b@jamin.com',
+            full_name: "benja Min",
+            is_active: true,
+            password: "PasW0@rd2",
+            roles: ["ADMIN"],
+            updated_at: null
         },
+        /* {
+            created_at: new Date(),
+            email: 'b2@jamin.com',
+            full_name: "benja Min",
+            is_active: true,
+            password: "PasW0@rd3",
+            roles: ["ADMIN"],
+            updated_at: null
+        },
+        {
+            created_at: new Date(),
+            email: 'b4@jamin.com',
+            full_name: "benja Min",
+            is_active: true,
+            password: "PasW0@rd4",
+            roles: ["ADMIN"],
+            updated_at: null
+        },
+        {
+            created_at: new Date(),
+            email: 'b5@jamin.com',
+            full_name: "benja Min",
+            is_active: true,
+            password: "PasW0@rd5",
+            roles: ["ADMIN"],
+            updated_at: null
+        },
+        {
+            created_at: new Date(),
+            email: 'b6@jamin.com',
+            full_name: "benja Min",
+            is_active: true,
+            password: "PasW0@rd6",
+            roles: ["ADMIN"],
+            updated_at: null
+        } */
     ]
 }

@@ -27,7 +27,7 @@ export class FilesService {
 			return file.name;
 
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 
 		}
 
@@ -47,14 +47,14 @@ export class FilesService {
 			if(!existsSync(folder)) {
 				throw handleErrors(
 					new BadRequestException('No image provide'), 
-					this._logger.error
+					this._logger
 				);
 			}
 
 			return folder;
 			
 		} catch (error) {
-			throw handleErrors(error, this._logger.error);
+			throw handleErrors(error, this._logger);
 		}
 
 	}

@@ -18,16 +18,20 @@ import { UpdateProductDto } from './dto/update-product.dto.js';
 // Service
 import { ProductsService } from './products.service.js';
 import { PaginationDto } from '../common/dtos/pagination.dto.js';
+import { Auth, GetUserDecorator } from '../auth/decorators/index.js';
+import { User } from '../generated/prisma/client.js';
 
 @Controller('products')
+@Auth()
 export class ProductsController {
   constructor(private readonly _productsService: ProductsService) {}
 
 	@Post()
 	async create(
-		@Body() createProductDto: CreateProductDto
+		@Body() createProductDto: CreateProductDto,
+		@GetUserDecorator() {data: user}: { data: User }
 	) {
-		return await this._productsService.create(createProductDto);
+		return await this._productsService.create(createProductDto, user);
 	}
 
 	@Get()
