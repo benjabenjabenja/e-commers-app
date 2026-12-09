@@ -41,10 +41,10 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 	async onMessageFromClient(client: Socket, payload: NewMessageDto) {
 
 		//! Emite solo al cliente
-		client.emit(EVENT_EMITTED.MESSAGE_SERVER, {
-			fullName: payload.id,
-			message: payload.message || NO_MESSAGE_RESIVED
-		})
+		//client.emit(EVENT_EMITTED.MESSAGE_SERVER, {
+		//	fullName: payload.id,
+		//	message: payload.message || NO_MESSAGE_RESIVED
+		//})
 
 		//! Emitir a todos MENOS al cliente que lo envia
 		//client.broadcast.emit(EVENT_EMITTED.MESSAGE_SERVER, {
@@ -53,10 +53,10 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 		//});
 
 		//! Emite a TODOS
-		//this.wss.emit(EVENT_EMITTED.MESSAGE_SERVER, {
-		//	fullName: payload.id,
-		//	message: payload.message || NO_MESSAGE_RESIVED
-		//})
+		this.wss.emit(EVENT_EMITTED.MESSAGE_SERVER, {
+			fullName: payload.id,
+			message: payload.message || NO_MESSAGE_RESIVED
+		})
 
 
 	}
