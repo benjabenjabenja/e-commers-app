@@ -43,8 +43,8 @@ export class MessagesWsService {
         }
     }
 
-    getConnectedClients(): number {
-        const res = Object.keys(this._connectedClients).length;
+    getConnectedClients(): string[] {
+        const res = Object.keys(this._connectedClients);
         return res;
     }
 }
