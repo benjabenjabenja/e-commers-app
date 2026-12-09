@@ -1,5 +1,5 @@
 import { VALID_ROLES } from "../auth/interfaces/valid-roles.interfaces.js";
-import { User } from "../generated/prisma/client.js";
+import { Product } from "../products/entities/product.entity.js";
 import { 
     GENDERS, 
     VALID_TYPES, 
@@ -84,5 +84,25 @@ export const DEFAULT_OMIT_QUERY = {
 export const DEFAULT_OMIT_USER = {
     omit: {
         password: true
+    }
+}
+
+export const API_RESPONSES = {
+    201: {
+        status: 201,
+        description: 'Product created successfully',
+        type: Product
+    },
+    400: {
+        status: 400,
+        description: 'Bad request'
+    },
+    403: {
+        status: 403,
+        description: 'Forbidden - token related'
+    },
+    500: {
+        status: 500,
+        description: 'Internal server error'
     }
 }

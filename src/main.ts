@@ -8,6 +8,7 @@ import {
 	DEAFULT_PREFIX_API, 
 	DEFAULT_PORT 
 } from './utils/consts.js';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
@@ -28,6 +29,16 @@ async function bootstrap() {
 			enableImplicitConversion: true
 		}
 	}));
+
+	const config = new DocumentBuilder()
+		.setTitle('E-COMMERS APP')
+		.setDescription('E-COMMERS APP del curso de NESTJS de Fernando Herrera - Udemy')
+		.setVersion('1.0')
+		.addTag('E-COMMERS')
+		.build();
+	const documentFactory = () => SwaggerModule.createDocument(app, config);
+	SwaggerModule.setup('api', app, documentFactory);
+
 
   	await app.listen(PORT);
 
