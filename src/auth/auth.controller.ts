@@ -29,13 +29,13 @@ import { VALID_ROLES } from './interfaces/valid-roles.interfaces.js';
 @Controller('auth')
 export class AuthController {
 
-	constructor(private readonly authService: AuthService) {}
+	constructor(private readonly _authService: AuthService) {}
 
 	@Post('register')
 	async create(
 		@Body() createAuthDto: RegisterUserDto
 	) {
-		const res = await this.authService.create(createAuthDto);
+		const res = await this._authService.create(createAuthDto);
 		console.log(res)
 		return res;
 	}
@@ -44,7 +44,7 @@ export class AuthController {
 	async login(
 		@Body() loginAuthDto: LoginUserDto
 	) {
-		const res = await this.authService.login(loginAuthDto);
+		const res = await this._authService.login(loginAuthDto);
 		console.log(res);
 		return res;
 	}
@@ -91,6 +91,16 @@ export class AuthController {
 			user: user.data
 		}
 
+	}
+
+	@Get()
+	@UseGuards(AuthGuard())
+	async checkAuthStatus(
+		@GetUserDecorator() user: { data: User }
+	){
+		const res = await this._authService.checkAuthStatus(user.data);
+		console.log({res})
+		return res;
 	}
 
 }

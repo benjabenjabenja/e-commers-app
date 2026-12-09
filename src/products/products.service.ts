@@ -4,7 +4,7 @@ import { UpdateProductDto } from './dto/update-product.dto.js';
 import { isUUID } from 'class-validator';
 // Prisma
 import { PrismaService } from '../prisma/prisma.service.js';
-import { Product } from '../generated/prisma/client.js';
+import { Product, User } from '../generated/prisma/client.js';
 
 // Entities
 //import { Product } from './entities/index.js'
@@ -28,19 +28,22 @@ export class ProductsService {
 		private readonly _prismaService: PrismaService
 	){}
 
-	async create(createProductDto: CreateProductDto): Promise<Product> {
+	async create(createProductDto: CreateProductDto, user: User): Promise<Product> {
 		try {
 
 			const { images = [], ...product } = createProductDto;
 
 			const data = this._mapProductToDatabase(product) as CreateProductDto
-
+			console.log({user})
+			const { id } = user;
+			
 			const res = await this._prismaService.product.create({
 				data: {
 					...data,
 					images: {
 						create: images.map( url => ({ url }))
-					}
+					},
+					userId: id
 				}
 			})
 

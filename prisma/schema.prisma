@@ -23,7 +23,9 @@ model Product {
   type        String
   description String?
   tags        String[]
-  images      ProductImage[] 
+  images      ProductImage[]
+  userId      String          @db.Uuid
+  user        User            @relation(fields: [userId], references: [id])
 }
 
 model ProductImage {
@@ -34,12 +36,13 @@ model ProductImage {
 }
 
 model User {
-  id         String   @id @default(uuid()) @db.Uuid
-  email      String   @unique   
+  id         String    @id @default(uuid()) @db.Uuid
+  email      String    @unique   
   password   String
   full_name  String
-  is_active  Boolean  @default(true)
-  created_at DateTime @default(now()) @db.Timestamptz
-  updated_at DateTime @updatedAt @db.Timestamptz
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now()) @db.Timestamptz
+  updated_at DateTime? @updatedAt @db.Timestamptz
   roles      String[]
+  products   Product[]
 }
