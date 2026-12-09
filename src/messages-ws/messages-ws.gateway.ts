@@ -15,14 +15,16 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 	private _logger = new Logger(LOGGER_SERVICES_TYPES.MESSAGES_GATEWAY);
 
   	constructor(
-		private readonly messagesWsService: MessagesWsService
+		private readonly _messagesWsService: MessagesWsService
 	) {}
 
 	handleConnection(client: Socket, ...args: any[]) {
 		this._logger.log('Client connected: ', client.id);
+		this._messagesWsService.registerClient(client);
 	}
 
 	handleDisconnect(client: Socket, reason?: string) {
 		this._logger.log('Client disconnected: ', client.id);
+		this._messagesWsService.removeClient(client)
 	}
 }
