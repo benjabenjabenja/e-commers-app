@@ -53,3 +53,10 @@ export enum ROLES_API {
 export enum KEY_VALID_GUARDS {
     ROLES = 'roles'
 }
+
+export enum KEY_API_TAG {
+    PRODUCTS = 'Products',
+    AUTH = 'Autenticacion',
+    SEED ='Seed DATA',
+    FILES = 'Files - Get & Upload (carga)'
+}

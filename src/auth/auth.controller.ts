@@ -25,6 +25,7 @@ import { type User } from '../generated/prisma/client.js';
 // Uitls
 import { KEY_VALID_GUARDS, ROLES_API } from '../utils/enums.js';
 import { VALID_ROLES } from './interfaces/valid-roles.interfaces.js';
+import { ApiResponse } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
@@ -95,6 +96,14 @@ export class AuthController {
 
 	@Get()
 	@UseGuards(AuthGuard())
+	@ApiResponse({
+		status: 200,
+		example: {
+			email: 'string',
+			passaword: ':D',
+			t: 'jwt token'
+		}
+	})
 	async checkAuthStatus(
 		@GetUserDecorator() user: { data: User }
 	){

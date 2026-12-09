@@ -10,20 +10,23 @@ import {
 	UploadedFile, 
 	UseInterceptors, 
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiTags } from '@nestjs/swagger';
 import { type Response } from 'express';
-
+// Helpers
+import { FILE_FILTER, FILE_NAMER } from './helpers/index.js';
 // Services
 import { FilesService } from './files.service.js';
-
 // Utils
 import { FD_KEY_FILE } from '../../utils/consts.js';
 import { handleErrors } from '../../utils/functions.js';
-import { FILE_FILTER, FILE_NAMER } from './helpers/index.js';
-import { ConfigService } from '@nestjs/config';
+import { KEY_API_TAG } from '../../utils/enums.js';
+import { Auth } from '../../auth/decorators/auth.decorator.js';
 
-
+@ApiTags(KEY_API_TAG.FILES)
 @Controller('files')
+@Auth()
 export class FilesController {
   	constructor(
 		private readonly _filesService: FilesService,
