@@ -22,6 +22,8 @@ export const DEFAULT_PUBLIC_FOLDER = 'public';
 export const DEFAULT_STRATEGY_JWT = 'jwt';
 export const DEFAULT_KEY_JWT = 'JWT_SECRET';
 
+export const DEFAULT_NAMESPACE_SOCKET = '/messages';
+
 export const DEFAULT_SIGN_OPTION = {
     expiresIn: '2h'
 }
