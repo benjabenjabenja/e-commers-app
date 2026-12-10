@@ -11,6 +11,7 @@ import { SeedModule } from './seed/seed.module.js';
 // Utils
 import { DEFAULT_PUBLIC_FOLDER } from './utils/consts.js';
 import { AuthModule } from './auth/auth.module.js';
+import { MessagesWsModule } from './messages-ws/messages-ws.module.js';
 
 @Module({
 	imports: [
@@ -22,6 +23,7 @@ import { AuthModule } from './auth/auth.module.js';
 		CommonModule,
 		SeedModule,
 		AuthModule,
+		MessagesWsModule,
 	],
 	controllers: [],
 	providers: [],

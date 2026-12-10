@@ -23,7 +23,6 @@ import {
 		JwtStategy
 	],
 	imports: [
-		PrismaModule,
 		ConfigModule,
 		PassportModule.register({
 			defaultStrategy: DEFAULT_STRATEGY_JWT
@@ -37,8 +36,9 @@ import {
 					signOptions: DEFAULT_SIGN_OPTION as JwtSignOptions
 				}
 			}
-		})
-
+		}),
+		
+		PrismaModule,
 	],
 	exports: [
 		JwtStategy,

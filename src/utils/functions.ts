@@ -11,7 +11,7 @@ import {
 } from "./consts.js";
 
 export function handleErrors(error: any, logger: Logger, context: string = 'service') {
-    logger.error(error.response, context);
+    logger.error(error, context);
     
     if(error.code === ERROR_CODES_EXCEPTIONS.BAD_REQUEST){
         throw new BadRequestException(DEFAULT_MESSAGES.BAD_REQUEST_EXCEPTION(error));

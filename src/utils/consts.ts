@@ -22,6 +22,16 @@ export const DEFAULT_PUBLIC_FOLDER = 'public';
 export const DEFAULT_STRATEGY_JWT = 'jwt';
 export const DEFAULT_KEY_JWT = 'JWT_SECRET';
 
+export const DEFAULT_NAMESPACE_SOCKET = '/messages';
+export const EVENT_EMITTED = {
+    UPDATED_CLIENTS: 'clients-updates',
+    MESSAGE_SERVER: 'server-message'
+}
+export const EVENT_LISTEN = {
+    MESSAGE_CLIENT: 'client-message'
+}
+export const NO_MESSAGE_RESIVED = 'No message resived'
+
 export const DEFAULT_SIGN_OPTION = {
     expiresIn: '2h'
 }
@@ -69,7 +79,8 @@ export const DEFAULT_MESSAGES = {
     INTERNAL_SERVER_ERROR: 'Internal server error - check logs',
     FORBIDEN_EXCEPTION_MESSAGE: (userName: string, roles: VALID_ROLES) => (
         `Invalid role for User ${userName} - accepted roles ${roles}`
-    )
+    ),
+    USER_INACTIVE: 'Current user is inactive'
 }
 
 export const DEFAULT_OMIT_QUERY = {

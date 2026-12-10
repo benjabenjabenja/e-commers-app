@@ -11,6 +11,8 @@ const myDecorator = (data: string, ctx: ExecutionContext) => {
 
     const { user } = ctx.switchToHttp().getRequest();
 
+    console.log({ user })
+
     if(!user) {
         throw new InternalServerErrorException(DEFAULT_MESSAGES.INTERNAL_SERVER_ERROR)
     }

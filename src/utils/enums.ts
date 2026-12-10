@@ -41,7 +41,9 @@ export enum LOGGER_SERVICES_TYPES {
     SEED = 'SeedService',
     PRODUCT = 'ProductsService',
     AUTH = 'AuthService',
-    JWT = 'JwtStategy'
+    JWT = 'JwtStategy',
+    MESSAGES_GATEWAY = 'MessagesWsGateway',
+    MESSAGES_SERVICE = 'MessagesWsService'
 }
 
 export enum ROLES_API {
