@@ -31,7 +31,7 @@ export class MessagesWsService {
                 where: {
                     email: email,
                 }
-            });
+            }) as User;
 
             if(!userDb) {
                 handleErrors(new Error(DEFAULT_MESSAGES.ERROR_UNEXPECTED), this._logger, LOGGER_SERVICES_TYPES.MESSAGES_SERVICE)
@@ -41,9 +41,11 @@ export class MessagesWsService {
                 handleErrors(new Error(DEFAULT_MESSAGES.USER_INACTIVE), this._logger, LOGGER_SERVICES_TYPES.MESSAGES_SERVICE)
             }
 
+            this._checkDuplicatedUser(userDb);
+
             this._connectedClients[id] = {
                 client: client,
-                user: userDb as User
+                user: userDb
             }
 
             return Promise.resolve(DEFAULT_MESSAGE_SUCCESS);
@@ -74,5 +76,19 @@ export class MessagesWsService {
 
     getConnectedClientsObject(): ConnectionClients {
         return this._connectedClients;
+    }
+
+    private _checkDuplicatedUser(user: User){
+
+        for (const clientId of Object.keys(this._connectedClients)) {
+            const connectedClients = this._connectedClients[clientId];
+
+            if(connectedClients.user.id === user.id){
+                connectedClients.client.disconnect();
+                break;
+            }
+            
+        }
+
     }
 }

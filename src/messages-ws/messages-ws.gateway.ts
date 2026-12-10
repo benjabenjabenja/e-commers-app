@@ -46,11 +46,7 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 
 			const res = await this._jwtService.verifyAsync(token);
 
-			console.log({ validToken: res })
-
 			await this._messagesWsService.registerClient(client, res.email);
-
-			console.log({ auth: res })
 			
 		} catch (error) {
 			client.disconnect();
@@ -87,15 +83,11 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 
 		const fullName = this.getUsernameBySocketId(payload.id).user.full_name;
 
-		console.log({fullName})
-
 		//! Emite a TODOS
 		this.wss.emit(EVENT_EMITTED.MESSAGE_SERVER, {
 			fullName: fullName,
 			message: payload.message || NO_MESSAGE_RESIVED
 		})
-
-
 	}
 
 	getUsernameBySocketId(client: string){
