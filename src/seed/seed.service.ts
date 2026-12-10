@@ -8,7 +8,6 @@ import { initialData } from '../utils/seed.js';
 import { handleErrors } from '../utils/functions.js';
 import { LOGGER_SERVICES_TYPES } from '../utils/enums.js';
 import { AuthService } from '../auth/auth.service.js';
-import { DEFAULT_MESSAGES } from '../utils/consts.js';
 
 @Injectable()
 export class SeedService {
@@ -21,15 +20,18 @@ export class SeedService {
 		private readonly _usersService: AuthService
 	) {}
 
-	async executeSeed(user: User): Promise<boolean> {
+	async executeSeed(user: User) {
 
 		try {
 
-			const res = await this._createDatabase(initialData.products, initialData.users, user);
+			const { products, users } = initialData;
+
+			const res = await this._createDatabase(products, users, user);
 			return !!res;
 			
 		} catch (error) {
-			throw  handleErrors(error, this._logger);
+			console.error({ error })
+			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.SEED);
 		}
 		
 	}
@@ -42,13 +44,15 @@ export class SeedService {
 
 			await this._productsService.clearDatabase();
 
-			await this._usersService.dropTableUsers();
+			await this._usersService.dropTableUsers(user);
 
 			const resUsers = await this._usersService.createSeedUsers(users)
 
+			this._logger.log({ resUsers, user })
+
 			products.forEach( (p: CreateProductDto) => {
 				newData.push(
-					this._productsService.create(p, resUsers[0] as User)
+					this._productsService.create(p, user)
 				);
 			});
 
@@ -60,7 +64,7 @@ export class SeedService {
 			};
 
 		} catch (error) {
-			throw handleErrors(error, this._logger);
+			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.SEED);
 		}
 
 	}

@@ -5,6 +5,9 @@ import { ConnectionClients } from './interfaces/connection-clients.interface.js'
 // Utils
 import { handleErrors } from '../utils/functions.js';
 import { LOGGER_SERVICES_TYPES } from '../utils/enums.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { DEFAULT_MESSAGES, DEFAULT_OMIT_USER } from '../utils/consts.js';
+import { User } from '../generated/prisma/client.js';
 
 const DEFAULT_MESSAGE_SUCCESS = { message: 'success', status: 200 }
 
@@ -14,13 +17,35 @@ export class MessagesWsService {
     private _connectedClients: ConnectionClients = {};
     private _logger = new Logger(LOGGER_SERVICES_TYPES.MESSAGES_SERVICE);
 
-    async registerClient(client: Socket){
+    constructor(
+        private readonly _prismaService: PrismaService
+    ){}
+
+    async registerClient(client: Socket, userId: string){
 
         try {
 
             const { id } = client;
 
-            this._connectedClients[id] = client
+            const userDb = await this._prismaService.user.findUnique({ 
+                where: {
+                    id: userId,
+                    include: DEFAULT_OMIT_USER
+                },
+            });
+
+            if(!userDb) {
+                handleErrors(new Error(DEFAULT_MESSAGES.ERROR_UNEXPECTED), this._logger, LOGGER_SERVICES_TYPES.MESSAGES_SERVICE)
+            }
+
+            if(userDb && !userDb.is_active) {
+                handleErrors(new Error(DEFAULT_MESSAGES.USER_INACTIVE), this._logger, LOGGER_SERVICES_TYPES.MESSAGES_SERVICE)
+            }
+
+            this._connectedClients[id] = {
+                client: client,
+                user: userDb as User
+            }
 
             return Promise.resolve(DEFAULT_MESSAGE_SUCCESS);
             

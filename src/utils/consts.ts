@@ -79,7 +79,8 @@ export const DEFAULT_MESSAGES = {
     INTERNAL_SERVER_ERROR: 'Internal server error - check logs',
     FORBIDEN_EXCEPTION_MESSAGE: (userName: string, roles: VALID_ROLES) => (
         `Invalid role for User ${userName} - accepted roles ${roles}`
-    )
+    ),
+    USER_INACTIVE: 'Current user is inactive'
 }
 
 export const DEFAULT_OMIT_QUERY = {

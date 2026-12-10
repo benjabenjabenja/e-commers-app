@@ -29,12 +29,13 @@ export class ProductsService {
 	){}
 
 	async create(createProductDto: CreateProductDto, user: User): Promise<Product> {
+		Logger.log({user })
 		try {
 
 			const { images = [], ...product } = createProductDto;
 
 			const data = this._mapProductToDatabase(product) as CreateProductDto
-			console.log({user})
+
 			const { id } = user;
 			
 			const res = await this._prismaService.product.create({
@@ -45,15 +46,13 @@ export class ProductsService {
 					},
 					userId: id
 				}
-			})
-
-			this._logger.log(res);
+			});
 
 			return res;
 
 		} catch (error) {
 			this._logger.error(error);
-			throw handleErrors(error, this._logger);
+			throw handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.PRODUCT);
 		}
 	}
 
@@ -72,7 +71,7 @@ export class ProductsService {
 			return res;
 
 		} catch (error) {
-			throw handleErrors(error, this._logger);
+			throw handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.PRODUCT);
 		}
 
 	}
@@ -195,15 +194,20 @@ export class ProductsService {
 		}
 	}
 
-	clearDatabase = async (): Promise<boolean> => {
+	clearDatabase = async () => {
 
-		const { count, ...res } = await this._prismaService.product.deleteMany({
-			where: {}
-		})
-
-		this._logger.log({ rowsDeleted: count});
-
-		return !!res;
+		try {
+			
+			const { count, ...res } = await this._prismaService.product.deleteMany({
+				where: {}
+			})
+	
+			this._logger.log({ rowsDeleted: count});
+	
+			return !!res;
+		} catch (error) {
+			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.PRODUCT)
+		}
 	}
 
 	private _transacctionCb = async ({images = [], ...payload }: UpdateProductDto, id: string, tx: any ) => {

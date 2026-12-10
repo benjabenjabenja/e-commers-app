@@ -1,11 +1,25 @@
-import { OnGatewayConnection, OnGatewayDisconnect, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
-import { MessagesWsService } from './messages-ws.service.js';
+import { 
+	OnGatewayConnection,
+	 OnGatewayDisconnect, 
+	 SubscribeMessage, 
+	 WebSocketGateway, 
+	 WebSocketServer 
+	} from '@nestjs/websockets';
+import { JwtService } from '@nestjs/jwt';
+import { Inject, Logger } from '@nestjs/common';
 import { Server, Socket } from 'socket.io'
-// Utils
-import { DEFAULT_NAMESPACE_SOCKET, EVENT_EMITTED, EVENT_LISTEN, NO_MESSAGE_RESIVED } from '../utils/consts.js';
-import { Logger } from '@nestjs/common';
-import { LOGGER_SERVICES_TYPES } from '../utils/enums.js';
+import { MessagesWsService } from './messages-ws.service.js';
+// DTOs
 import { NewMessageDto } from './dtos/new-message.dtos.js';
+// Utils
+import { 
+	DEFAULT_NAMESPACE_SOCKET, 
+	EVENT_EMITTED, 
+	EVENT_LISTEN, 
+	NO_MESSAGE_RESIVED 
+} from '../utils/consts.js';
+import { LOGGER_SERVICES_TYPES } from '../utils/enums.js';
+import { handleErrors } from '../utils/functions.js';
 
 @WebSocketGateway({ 
 	cors: true,
@@ -18,13 +32,29 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 	@WebSocketServer() wss: Server;
 
   	constructor(
-		private readonly _messagesWsService: MessagesWsService
+		private readonly _messagesWsService: MessagesWsService,
+		@Inject()
+		private readonly _jwtService: JwtService
 	) {}
 
 	async handleConnection(client: Socket, ...args: any[]) {
-		this._logger.log({"Client connected": client.id});
 
-		await this._messagesWsService.registerClient(client);
+		const token = client.handshake.headers.authentication as string;
+
+		try {
+
+			const res = await this._jwtService.verifyAsync(token);
+			
+			await this._messagesWsService.registerClient(client, res.id);
+
+			console.log({ auth: res })
+			
+		} catch (error) {
+			client.disconnect();
+			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.MESSAGES_GATEWAY);
+		}
+
+		this._logger.log({"Client connected": client.id, token});
 		
 		const connections = this._messagesWsService.getConnectedClients();
 

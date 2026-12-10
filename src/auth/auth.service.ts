@@ -76,6 +76,7 @@ export class AuthService {
 	async login({ email, password }: LoginUserDto): Promise<{email: string, password: string, t: string} | undefined> {
 
 		try {
+			this._logger.log("login")
 
 			const { 
 				email: emailDb, 
@@ -124,10 +125,10 @@ export class AuthService {
 		return t;
 	}
 
-	async dropTableUsers(): Promise<void>{
+	async dropTableUsers(user: any): Promise<void>{
 		try {
 
-			await this._prismaService.user.deleteMany({ where: {} });
+			await this._prismaService.user.deleteMany({ where: { id: { not: user.id }} });
 			
 		} catch (error) {
 			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH)
@@ -138,23 +139,19 @@ export class AuthService {
 
 		try {
 
-			const res = await this._prismaService.user.createManyAndReturn({
-				data: users.map(
-					(u: Omit<User, "id">) => ({
-						...u,
-						password: bcrypt.hashSync(u.password, DEFAULT_ENCRYPT_SALT_OR_ROUND)
-					})
-				)
-			});
+			const data = users.map(
+				(u: Omit<User, "id">) => ({
+					...u,
+					password: bcrypt.hashSync(u.password, DEFAULT_ENCRYPT_SALT_OR_ROUND)
+				})
+			);
 
-			if(!res){
-				throw new InternalServerErrorException(DEFAULT_MESSAGES.INTERNAL_SERVER_ERROR)
-			}
+			const res = await this._prismaService.user.createMany({ data });
 
-			return !!res ? res : []
+			return res;
 			
 		} catch (error) {
-			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH)
+			handleErrors(error, this._logger, LOGGER_SERVICES_TYPES.AUTH);
 		}
 	}
 
