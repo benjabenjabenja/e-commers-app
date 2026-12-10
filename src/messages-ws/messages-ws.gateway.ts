@@ -20,6 +20,7 @@ import {
 } from '../utils/consts.js';
 import { LOGGER_SERVICES_TYPES } from '../utils/enums.js';
 import { handleErrors } from '../utils/functions.js';
+import { ConnectionClients } from './interfaces/connection-clients.interface.js';
 
 @WebSocketGateway({ 
 	cors: true,
@@ -44,8 +45,10 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 		try {
 
 			const res = await this._jwtService.verifyAsync(token);
-			
-			await this._messagesWsService.registerClient(client, res.id);
+
+			console.log({ validToken: res })
+
+			await this._messagesWsService.registerClient(client, res.email);
 
 			console.log({ auth: res })
 			
@@ -82,12 +85,21 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 		//	message: payload.message || NO_MESSAGE_RESIVED
 		//});
 
+		const fullName = this.getUsernameBySocketId(payload.id).user.full_name;
+
+		console.log({fullName})
+
 		//! Emite a TODOS
 		this.wss.emit(EVENT_EMITTED.MESSAGE_SERVER, {
-			fullName: payload.id,
+			fullName: fullName,
 			message: payload.message || NO_MESSAGE_RESIVED
 		})
 
 
+	}
+
+	getUsernameBySocketId(client: string){
+		const clients: ConnectionClients =  this._messagesWsService.getConnectedClientsObject()
+		return clients[client];
 	}
 }

@@ -21,7 +21,7 @@ export class MessagesWsService {
         private readonly _prismaService: PrismaService
     ){}
 
-    async registerClient(client: Socket, userId: string){
+    async registerClient(client: Socket, email: string){
 
         try {
 
@@ -29,9 +29,8 @@ export class MessagesWsService {
 
             const userDb = await this._prismaService.user.findUnique({ 
                 where: {
-                    id: userId,
-                    include: DEFAULT_OMIT_USER
-                },
+                    email: email,
+                }
             });
 
             if(!userDb) {
@@ -71,5 +70,9 @@ export class MessagesWsService {
     getConnectedClients(): string[] {
         const res = Object.keys(this._connectedClients);
         return res;
+    }
+
+    getConnectedClientsObject(): ConnectionClients {
+        return this._connectedClients;
     }
 }
